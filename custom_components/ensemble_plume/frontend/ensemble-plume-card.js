@@ -6,7 +6,7 @@
  * MIT licence. No third-party code.
  */
 (() => {
-  const EPC_VERSION = "0.1.1";
+  const EPC_VERSION = "0.1.2";
   const TAG = "ensemble-plume-card";
   if (customElements.get(TAG)) return;
 

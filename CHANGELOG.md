@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-12-13)
+
+- Manifest: `categories` set (`weather_alerts.forecasts`, `energy`), so the Marketplace and the integrations page can
+  group the integration. No functional changes.
+
 ## 0.1.1 (2026-12-13)
 
 - Translations: French added; German reviewed (now informal "du", as in Home Assistant, and "Ensemble-Vorhersage"
