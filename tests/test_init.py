@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from datetime import timedelta
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from freezegun.api import FrozenDateTimeFactory
@@ -72,28 +71,25 @@ async def test_rate_limit_issue(
 ) -> None:
     """HTTP 429 raises a repair issue that goes away after a good fetch."""
     aioclient_mock.get(URL, json=make_answer())
-    await setup_entry(hass)
+    entry = await setup_entry(hass)
     registry = ir.async_get(hass)
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(URL, status=429)
-    frozen.tick(timedelta(hours=3, seconds=1))
-    async_fire_time_changed(hass)
+    await entry.runtime_data.async_refresh()
     await hass.async_block_till_done()
     assert hass.states.get(TMAX).state == STATE_UNAVAILABLE
     assert registry.async_get_issue(DOMAIN, ISSUE_RATE_LIMITED) is not None
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(URL, exc=TimeoutError())
-    frozen.tick(timedelta(hours=3, seconds=1))
-    async_fire_time_changed(hass)
+    await entry.runtime_data.async_refresh()
     await hass.async_block_till_done()
     assert hass.states.get(TMAX).state == STATE_UNAVAILABLE
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(URL, json=make_answer())
-    frozen.tick(timedelta(hours=3, seconds=1))
-    async_fire_time_changed(hass)
+    await entry.runtime_data.async_refresh()
     await hass.async_block_till_done()
     assert hass.states.get(TMAX).state == "-0.5"
     assert registry.async_get_issue(DOMAIN, ISSUE_RATE_LIMITED) is None
