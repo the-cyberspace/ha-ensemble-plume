@@ -12,7 +12,7 @@ rules:
     comment: Every 3 hours; the model runs every 6 hours.
   brands:
     status: done
-    comment: Icon and logo are in the brand folder of the integration.
+    comment: Light and dark icons are in the brand folder of the integration; the logo falls back to the icon.
   common-modules: done
   config-flow: done
   config-flow-test-coverage: done

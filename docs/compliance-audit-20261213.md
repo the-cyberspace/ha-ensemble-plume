@@ -92,8 +92,8 @@ Measured on 13 December 2026 with the demo location Utrecht (52.1 / 5.1), curl w
   the maker's own plume script; no code from others. The clear-sky approximation follows the public FAO-56
   formulas (Allen et al., 1998, eq. 21–25), mentioned in THIRD_PARTY_NOTICES.
 - Trademarks: Open-Meteo, ECMWF and Home Assistant only for attribution; "No endorsement" in README and notices.
-- Brand images are self-made (`scripts/make_brand.py`, Pillow, DejaVu Sans Bold — a free font; the font is not in
-  the repo, only the rendered text).
+- Brand images are self-made: SVG sources in `assets/`, rendered with `scripts/render_icons.py` (resvg). No text,
+  no fonts and no third-party logos.
 
 ## 6. Privacy (GDPR)
 
@@ -116,7 +116,7 @@ Sources: <https://contributors.home-assistant.io/core/quality-scale/rules/>,
 
 | Level | Rules | Status |
 |---|---|---|
-| Bronze (20) | config-flow + test-coverage, test-before-configure/setup, unique-config-entry (rounded location), entity-unique-id, has-entity-name, runtime-data, appropriate-polling (3 h), brands (`brand/` with icon/logo, light+dark, 1x+2x), common-modules, docs-* (README), action-setup/docs-actions (no actions: exempt) | OK |
+| Bronze (20) | config-flow + test-coverage, test-before-configure/setup, unique-config-entry (rounded location), entity-unique-id, has-entity-name, runtime-data, appropriate-polling (3 h), brands (`brand/` with icon, light+dark, 1x+2x; the logo falls back to the icon), common-modules, docs-* (README), action-setup/docs-actions (no actions: exempt) | OK |
 | Silver (10) | config-entry-unloading, entity-unavailable, log-when-unavailable (coordinator), parallel-updates (0), reauthentication-flow (when the API key is rejected), test-coverage (100 %), integration-owner, docs-installation/configuration-parameters | OK |
 | Gold (21) | devices (service device), diagnostics, entity-category (diagnostic), entity-device-class, entity-disabled-by-default (4 less used probabilities), entity-translations, exception-translations, icon-translations (`icons.json`, all 24 mdi icons exist in HA's iconList.json), reconfiguration-flow, repair-issues (HTTP 429), docs-data-update/examples/known-limitations/troubleshooting/use-cases; discovery/dynamic/stale devices: exempt | OK |
 | Platinum (3) | async-dependency, inject-websession, strict-typing (mypy strict 0 errors) | OK |

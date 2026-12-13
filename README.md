@@ -1,5 +1,10 @@
 # Ensemble plume
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/ensemble_plume/brand/dark_icon.png">
+  <img src="custom_components/ensemble_plume/brand/icon.png" alt="Ensemble plume icon: a fan of forecast lines that spread out from one point" width="96">
+</picture>
+
 A Home Assistant integration that turns the **ECMWF IFS ensemble (51 members, 15 days)** into a weather plume:
 
 - **Fan charts** for temperature, precipitation and wind gusts: the median plus the band in which 50 % and 90 % of
@@ -76,6 +81,9 @@ Screenshots from a clean Home Assistant 2026.12 test instance, with public demo 
 *The setup dialog.*
 
 ## Installation
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ha-ensemble-plume&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ensemble_plume)
 
 ### Home Assistant Marketplace
 

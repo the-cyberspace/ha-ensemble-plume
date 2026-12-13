@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.3 (2026-12-13)
+
+- New icon in a light and a dark variant (`brand/icon.png`, `icon@2x.png`, `dark_icon.png`, `dark_icon@2x.png`),
+  part of one calm icon family for all projects of the-cyberspace. SVG sources in `assets/`, rendered with
+  `scripts/render_icons.py`.
+- README: the icon at the top (light or dark, following the colour scheme of the reader), My Home Assistant badges
+  to open the repository in the Marketplace and to start the setup, and a new screenshot of the integration page.
+- The separate logo files are gone: the logo now falls back to the icon, as the brand guidelines allow for a
+  square logo. `scripts/make_brand.py` is replaced by the SVG sources.
+- No functional changes.
+
 ## 0.1.2 (2026-12-13)
 
 - Manifest: `categories` set (`weather_alerts.forecasts`, `energy`), so the Marketplace and the integrations page can
