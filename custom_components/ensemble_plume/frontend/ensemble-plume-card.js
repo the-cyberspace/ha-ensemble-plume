@@ -6,7 +6,7 @@
  * MIT licence. No third-party code.
  */
 (() => {
-  const EPC_VERSION = "0.1.0";
+  const EPC_VERSION = "0.1.1";
   const TAG = "ensemble-plume-card";
   if (customElements.get(TAG)) return;
 
@@ -18,48 +18,80 @@
       description: "Fan charts and daily chances from the ECMWF ensemble (51 members), via the Ensemble plume integration.",
       temperature: "Temperature", precipitation: "Precipitation", gusts: "Wind gusts", days: "Days", dunkelflaute: "Dunkelflaute",
       median: "median", band50: "50 % of members", band90: "90 % of members",
-      no_entity: "Choose the \"Plume updated\" sensor of the Ensemble plume integration.",
+      no_entity: "Choose the “Plume updated” sensor of the Ensemble plume integration.",
       not_found: "Entity not found: {e}", no_data: "No plume data yet.",
       df_off: "Turn on the Dunkelflaute option of the integration to see this view.",
-      df_note: "Heuristic: share of members with mean wind at 100 m below 18 km/h and irradiance below 35 % of a clear day.",
-      threshold: "threshold", day: "Day", max: "Max", min: "Min", rain: "Rain", rain_chance: "Rain ≥1 mm", frost: "Frost",
+      df_note: "Heuristic: share of members with a mean wind at 100 m below 18 km/h and irradiance below 35 % of a clear day.",
+      threshold: "threshold", day: "Day", max: "Max", min: "Min", rain: "Rain", rain_chance: "Rain ≥ 1 mm", frost: "Frost",
       snow: "Snow", storm: "Storm", thunder: "Thunder", slippery: "Slippery", sun: "Sun", spread: "Spread",
       chance: "chance", members: "{n} members", updated: "updated {t}", confident_until: "confident until {d}",
       data_by: "Weather data by Open-Meteo.com", ecmwf: "based on data and products of ECMWF", licence: "CC BY 4.0", derived: "statistics computed by Ensemble plume",
       f_entity: "Plume sensor", f_title: "Title", f_view: "View", f_days: "Days to show", f_show_tabs: "Show view buttons",
       f_show_strip: "Show day strip", f_language: "Language", auto: "Automatic", h: "h",
+      err_config: "Invalid configuration.",
+      err_entity: "The entity must be a sensor: the “Plume updated” sensor of the integration.",
+      err_view: "The view must be one of: {v}.",
+      err_days: "The number of days must be between 1 and 15.",
     },
     nl: {
       name: "Ensemblepluim",
       description: "Waaiergrafieken en dagkansen uit het ECMWF-ensemble (51 leden), via de integratie Ensemble plume.",
       temperature: "Temperatuur", precipitation: "Neerslag", gusts: "Windstoten", days: "Dagen", dunkelflaute: "Duisterluwte",
       median: "mediaan", band50: "50 % van de leden", band90: "90 % van de leden",
-      no_entity: "Kies de sensor \"Pluim bijgewerkt\" van de integratie Ensemble plume.",
+      no_entity: "Kies de sensor “Pluim bijgewerkt” van de integratie Ensemble plume.",
       not_found: "Entiteit niet gevonden: {e}", no_data: "Nog geen pluimgegevens.",
       df_off: "Zet de duisterluwte-optie van de integratie aan om deze weergave te zien.",
-      df_note: "Heuristiek: aandeel leden met gemiddelde wind op 100 m onder 18 km/u en straling onder 35 % van een heldere dag.",
-      threshold: "drempel", day: "Dag", max: "Max", min: "Min", rain: "Regen", rain_chance: "Regen ≥1 mm", frost: "Vorst",
+      df_note: "Vuistregel: aandeel leden met een gemiddelde wind op 100 m onder 18 km/u en straling onder 35 % van een heldere dag.",
+      threshold: "drempel", day: "Dag", max: "Max", min: "Min", rain: "Regen", rain_chance: "Regen ≥ 1 mm", frost: "Vorst",
       snow: "Sneeuw", storm: "Storm", thunder: "Onweer", slippery: "Gladheid", sun: "Zon", spread: "Spreiding",
       chance: "kans", members: "{n} leden", updated: "bijgewerkt {t}", confident_until: "zeker tot {d}",
-      data_by: "Weerdata van Open-Meteo.com", ecmwf: "gebaseerd op data en producten van ECMWF", licence: "CC BY 4.0", derived: "statistiek berekend door Ensemble plume",
+      data_by: "Weergegevens van Open-Meteo.com", ecmwf: "gebaseerd op gegevens en producten van het ECMWF", licence: "CC BY 4.0", derived: "statistiek berekend door Ensemble plume",
       f_entity: "Pluimsensor", f_title: "Titel", f_view: "Weergave", f_days: "Aantal dagen", f_show_tabs: "Weergaveknoppen tonen",
       f_show_strip: "Dagstrook tonen", f_language: "Taal", auto: "Automatisch", h: "u",
+      err_config: "Ongeldige configuratie.",
+      err_entity: "De entiteit moet een sensor zijn: de sensor “Pluim bijgewerkt” van de integratie.",
+      err_view: "De weergave moet een van deze zijn: {v}.",
+      err_days: "Het aantal dagen moet tussen 1 en 15 liggen.",
     },
     de: {
-      name: "Ensemble-Fahne",
-      description: "Fächerdiagramme und Tageswahrscheinlichkeiten aus dem ECMWF-Ensemble (51 Member), über die Integration Ensemble plume.",
+      name: "Ensemble-Vorhersage",
+      description: "Fächerdiagramme und Tageswahrscheinlichkeiten aus dem ECMWF-Ensemble (51 Mitglieder), über die Integration Ensemble plume.",
       temperature: "Temperatur", precipitation: "Niederschlag", gusts: "Windböen", days: "Tage", dunkelflaute: "Dunkelflaute",
-      median: "Median", band50: "50 % der Member", band90: "90 % der Member",
-      no_entity: "Wählen Sie den Sensor \"Fahne aktualisiert\" der Integration Ensemble plume.",
-      not_found: "Entität nicht gefunden: {e}", no_data: "Noch keine Daten.",
-      df_off: "Aktivieren Sie die Dunkelflaute-Option der Integration für diese Ansicht.",
-      df_note: "Heuristik: Anteil der Member mit mittlerem Wind in 100 m unter 18 km/h und Strahlung unter 35 % eines klaren Tages.",
-      threshold: "Schwelle", day: "Tag", max: "Max", min: "Min", rain: "Regen", rain_chance: "Regen ≥1 mm", frost: "Frost",
+      median: "Median", band50: "50 % der Mitglieder", band90: "90 % der Mitglieder",
+      no_entity: "Wähle den Sensor „Ensemble-Vorhersage aktualisiert“ der Integration Ensemble plume.",
+      not_found: "Entität nicht gefunden: {e}", no_data: "Noch keine Vorhersagedaten.",
+      df_off: "Aktiviere die Dunkelflaute-Option der Integration, um diese Ansicht zu sehen.",
+      df_note: "Faustregel: Anteil der Mitglieder mit mittlerem Wind in 100 m Höhe unter 18 km/h und Einstrahlung unter 35 % eines wolkenlosen Tages.",
+      threshold: "Schwelle", day: "Tag", max: "Max", min: "Min", rain: "Regen", rain_chance: "Regen ≥ 1 mm", frost: "Frost",
       snow: "Schnee", storm: "Sturm", thunder: "Gewitter", slippery: "Glätte", sun: "Sonne", spread: "Streuung",
-      chance: "Wahrscheinlichkeit", members: "{n} Member", updated: "aktualisiert {t}", confident_until: "sicher bis {d}",
-      data_by: "Wetterdaten von Open-Meteo.com", ecmwf: "basiert auf Daten und Produkten des ECMWF", licence: "CC BY 4.0", derived: "Statistik berechnet von Ensemble plume",
-      f_entity: "Fahnen-Sensor", f_title: "Titel", f_view: "Ansicht", f_days: "Anzahl Tage", f_show_tabs: "Ansichtsknöpfe zeigen",
-      f_show_strip: "Tagesleiste zeigen", f_language: "Sprache", auto: "Automatisch", h: "h",
+      chance: "Wahrscheinlichkeit", members: "{n} Mitglieder", updated: "aktualisiert {t}", confident_until: "verlässlich bis {d}",
+      data_by: "Wetterdaten von Open-Meteo.com", ecmwf: "basiert auf Daten und Produkten des EZMW (ECMWF)", licence: "CC BY 4.0", derived: "Statistik berechnet von Ensemble plume",
+      f_entity: "Sensor der Ensemble-Vorhersage", f_title: "Titel", f_view: "Ansicht", f_days: "Anzahl Tage", f_show_tabs: "Ansichtsschaltflächen anzeigen",
+      f_show_strip: "Tagesleiste anzeigen", f_language: "Sprache", auto: "Automatisch", h: "h",
+      err_config: "Ungültige Konfiguration.",
+      err_entity: "Die Entität muss ein Sensor sein: der Sensor „Ensemble-Vorhersage aktualisiert“ der Integration.",
+      err_view: "Die Ansicht muss eine der folgenden sein: {v}.",
+      err_days: "Die Anzahl der Tage muss zwischen 1 und 15 liegen.",
+    },
+    fr: {
+      name: "Panache d'ensemble",
+      description: "Graphiques en éventail et probabilités journalières issus de l'ensemble ECMWF (51 membres), via l'intégration Ensemble plume.",
+      temperature: "Température", precipitation: "Précipitations", gusts: "Rafales", days: "Jours", dunkelflaute: "Dunkelflaute",
+      median: "médiane", band50: "50 % des membres", band90: "90 % des membres",
+      no_entity: "Choisissez le capteur « Panache mis à jour » de l'intégration Ensemble plume.",
+      not_found: "Entité introuvable : {e}", no_data: "Pas encore de données de panache.",
+      df_off: "Activez l'option Dunkelflaute de l'intégration pour afficher cette vue.",
+      df_note: "Règle empirique : part des membres avec un vent moyen à 100 m inférieur à 18 km/h et un rayonnement inférieur à 35 % de celui d'une journée claire (Dunkelflaute : période sombre et sans vent).",
+      threshold: "seuil", day: "Jour", max: "Max", min: "Min", rain: "Pluie", rain_chance: "Pluie ≥ 1 mm", frost: "Gel",
+      snow: "Neige", storm: "Tempête", thunder: "Orage", slippery: "Verglas", sun: "Soleil", spread: "Dispersion",
+      chance: "probabilité", members: "{n} membres", updated: "mis à jour {t}", confident_until: "fiable jusqu'au {d}",
+      data_by: "Données météo par Open-Meteo.com", ecmwf: "basé sur des données et produits du CEPMMT (ECMWF)", licence: "CC BY 4.0", derived: "statistiques calculées par Ensemble plume",
+      f_entity: "Capteur du panache", f_title: "Titre", f_view: "Vue", f_days: "Nombre de jours", f_show_tabs: "Afficher les boutons de vue",
+      f_show_strip: "Afficher le bandeau des jours", f_language: "Langue", auto: "Automatique", h: "h",
+      err_config: "Configuration non valide.",
+      err_entity: "L'entité doit être un capteur : le capteur « Panache mis à jour » de l'intégration.",
+      err_view: "La vue doit être l'une des suivantes : {v}.",
+      err_days: "Le nombre de jours doit être compris entre 1 et 15.",
     },
   };
 
@@ -146,7 +178,7 @@
               { name: "show_strip", selector: { boolean: {} } },
             ],
           },
-          { name: "language", selector: { select: { mode: "dropdown", options: [{ value: "", label: tr(ol, "auto") }, { value: "en", label: "English" }, { value: "nl", label: "Nederlands" }, { value: "de", label: "Deutsch" }] } } },
+          { name: "language", selector: { select: { mode: "dropdown", options: [{ value: "", label: tr(ol, "auto") }, { value: "en", label: "English" }, { value: "nl", label: "Nederlands" }, { value: "de", label: "Deutsch" }, { value: "fr", label: "Français" }] } } },
         ],
         computeLabel: (s, hass) => {
           const l = lang(hass, null);
@@ -156,12 +188,14 @@
     }
 
     setConfig(config) {
-      if (!config || typeof config !== "object") throw new Error("Invalid configuration");
+      // error messages in the card language (the config language, else Home Assistant, else the browser)
+      const el = lang(this._hass || { language: navigator.language }, config && typeof config === "object" ? config : null);
+      if (!config || typeof config !== "object") throw new Error(tr(el, "err_config"));
       if (config.entity !== undefined && config.entity !== "" && (typeof config.entity !== "string" || !config.entity.startsWith("sensor."))) {
-        throw new Error("entity must be a sensor (the \"Plume updated\" sensor of the integration)");
+        throw new Error(tr(el, "err_entity"));
       }
-      if (config.view !== undefined && !VIEWS.includes(config.view)) throw new Error(`view must be one of: ${VIEWS.join(", ")}`);
-      if (config.days !== undefined && !(Number(config.days) >= 1 && Number(config.days) <= 15)) throw new Error("days must be between 1 and 15");
+      if (config.view !== undefined && !VIEWS.includes(config.view)) throw new Error(tr(el, "err_view", { v: VIEWS.join(", ") }));
+      if (config.days !== undefined && !(Number(config.days) >= 1 && Number(config.days) <= 15)) throw new Error(tr(el, "err_days"));
       this._config = { view: "temperature", days: 10, show_tabs: true, show_strip: true, ...config };
       this._view = this._config.view;
       this._lastState = null;

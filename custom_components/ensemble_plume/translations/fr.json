@@ -1,0 +1,183 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter un panache d'ensemble",
+        "description": "Récupère toutes les 3 heures la prévision d'ensemble ECMWF IFS (51 membres) via l'API gratuite d'Open-Meteo. L'API gratuite est réservée à un usage non commercial ([conditions]({terms_url})). Seules les coordonnées sont envoyées ; par défaut, elles sont arrondies à 0,1° (environ 10 km).",
+        "data": {
+          "name": "Nom",
+          "location": "Emplacement",
+          "round_coordinates": "Arrondir les coordonnées à 0,1°"
+        },
+        "data_description": {
+          "name": "Nom de l'appareil de service ; les identifiants d'entité commencent par ce nom.",
+          "location": "Le point de prévision. Il ne doit pas forcément s'agir de votre domicile.",
+          "round_coordinates": "Recommandé : la grille du modèle est de 25 km, l'arrondi ne fait donc rien perdre en précision et envoie une position moins précise."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier l'emplacement",
+        "data": {
+          "location": "Emplacement",
+          "round_coordinates": "Arrondir les coordonnées à 0,1°"
+        },
+        "data_description": {
+          "location": "Le point de prévision.",
+          "round_coordinates": "Recommandé (environ 10 km)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Clé d'API Open-Meteo refusée",
+        "description": "Saisissez une clé d'API valide, ou laissez le champ vide pour utiliser l'API gratuite non commerciale.",
+        "data": {
+          "api_key": "Clé d'API"
+        },
+        "data_description": {
+          "api_key": "Fournie avec votre abonnement Open-Meteo."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre l'API Open-Meteo.",
+      "invalid_response": "La réponse du serveur ne correspond pas à l'API Ensemble d'Open-Meteo.",
+      "invalid_api_key": "La clé d'API a été refusée.",
+      "unknown": "Erreur inattendue"
+    },
+    "abort": {
+      "already_configured": "Cet emplacement est déjà configuré.",
+      "reconfigure_successful": "L'emplacement a été modifié.",
+      "reauth_successful": "La clé d'API a été mise à jour."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options du panache d'ensemble",
+        "data": {
+          "forecast_days": "Jours de prévision",
+          "dunkelflaute": "Prévision de Dunkelflaute (règle empirique)",
+          "dunkelflaute_threshold": "Seuil de Dunkelflaute",
+          "price_entity": "Entité du prix de l'électricité (facultatif)",
+          "price_threshold": "Seuil de prix (facultatif)",
+          "api_key": "Clé d'API (facultatif)",
+          "base_url": "URL du serveur (facultatif)"
+        },
+        "data_description": {
+          "forecast_days": "De 1 à 15 jours. Moins de jours signifie un téléchargement plus léger.",
+          "dunkelflaute": "Demande aussi le vent à 100 m et le rayonnement solaire. La Dunkelflaute est une période sombre et sans vent, où l'éolien et le solaire produisent peu. Pour chaque membre, une journée compte comme Dunkelflaute lorsque le vent moyen à 100 m reste inférieur à 18 km/h et le rayonnement inférieur à 35 % de celui d'une journée claire. Il s'agit d'une règle empirique, pas d'une définition officielle.",
+          "dunkelflaute_threshold": "Part des membres à partir de laquelle le capteur binaire et le conseil considèrent une journée comme Dunkelflaute.",
+          "price_entity": "Si elle est définie, le capteur binaire Dunkelflaute n'est activé que tant que ce prix est égal ou supérieur au seuil de prix.",
+          "price_threshold": "Dans l'unité de l'entité de prix.",
+          "api_key": "Uniquement pour un usage commercial avec un abonnement Open-Meteo ; le serveur client est alors utilisé.",
+          "base_url": "Pour un serveur Open-Meteo auto-hébergé, par exemple http://192.0.2.10:8080. Vide : le serveur public."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre le serveur.",
+      "invalid_response": "La réponse du serveur ne correspond pas à l'API Ensemble d'Open-Meteo.",
+      "invalid_api_key": "La clé d'API a été refusée.",
+      "invalid_url": "Saisissez une URL commençant par http:// ou https://.",
+      "unknown": "Erreur inattendue"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "dunkelflaute": {
+        "name": "Dunkelflaute aujourd'hui",
+        "state_attributes": {
+          "chance_today": {
+            "name": "Probabilité aujourd'hui"
+          },
+          "threshold": {
+            "name": "Seuil"
+          },
+          "method": {
+            "name": "Méthode"
+          },
+          "price": {
+            "name": "Prix"
+          },
+          "price_threshold": {
+            "name": "Seuil de prix"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "forecast": {
+        "name": "Panache mis à jour"
+      },
+      "max_temperature_tomorrow": {
+        "name": "Température maximale demain"
+      },
+      "min_temperature_tomorrow": {
+        "name": "Température minimale demain"
+      },
+      "precipitation_tomorrow": {
+        "name": "Précipitations demain"
+      },
+      "sunshine_tomorrow": {
+        "name": "Ensoleillement demain"
+      },
+      "rain_chance_tomorrow": {
+        "name": "Probabilité de pluie demain"
+      },
+      "frost_chance_tomorrow": {
+        "name": "Probabilité de gel demain"
+      },
+      "snow_chance_tomorrow": {
+        "name": "Probabilité de neige demain"
+      },
+      "storm_chance_tomorrow": {
+        "name": "Probabilité de rafales tempétueuses demain"
+      },
+      "thunder_chance_tomorrow": {
+        "name": "Risque d'orage demain"
+      },
+      "slippery_chance_tomorrow": {
+        "name": "Risque de verglas demain"
+      },
+      "confident_until": {
+        "name": "Fiable jusqu'au"
+      },
+      "first_frost": {
+        "name": "Premier jour de gel"
+      },
+      "dunkelflaute_chance_today": {
+        "name": "Probabilité de Dunkelflaute aujourd'hui"
+      },
+      "dunkelflaute_chance_tomorrow": {
+        "name": "Probabilité de Dunkelflaute demain"
+      },
+      "dunkelflaute_chance_next_3_days": {
+        "name": "Probabilité de Dunkelflaute dans les 3 prochains jours"
+      },
+      "dunkelflaute_advice": {
+        "name": "Conseil Dunkelflaute",
+        "state": {
+          "normal": "Normal",
+          "prepare": "Se préparer : charger et lancer les usages flexibles maintenant",
+          "save": "Économiser : décaler la consommation, peu de vent et de soleil"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Open-Meteo a refusé la clé d'API."
+    },
+    "rate_limited": {
+      "message": "Open-Meteo a répondu « trop de requêtes » (HTTP 429)."
+    },
+    "update_failed": {
+      "message": "Impossible de mettre à jour le panache : {error}"
+    }
+  },
+  "issues": {
+    "rate_limited": {
+      "title": "Limite de requêtes Open-Meteo atteinte",
+      "description": "Open-Meteo a répondu HTTP 429. L'API gratuite autorise jusqu'à 10 000 appels par jour et par adresse IP, et les autres logiciels derrière la même adresse IP sont aussi comptés. L'intégration réessaie toutes les 3 heures ; ce message disparaît après la prochaine mise à jour réussie."
+    }
+  }
+}

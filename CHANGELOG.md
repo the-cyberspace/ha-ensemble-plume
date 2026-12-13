@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1 (2026-12-13)
+
+- Translations: French added; German reviewed (now informal "du", as in Home Assistant, and "Ensemble-Vorhersage"
+  instead of "Fahne"); English and Dutch polished. The integration and the card now ship in English, Dutch, German
+  and French.
+- Card: error messages for an invalid configuration are translated; French in the language picker.
+- Tests: a translation check makes sure every language has the same keys and placeholders as English, for the
+  integration and the card.
+- README: supported languages, how to contribute a translation, and a short Dutch section.
+
 ## 0.1.0 (2026-12-13)
 
 First version.

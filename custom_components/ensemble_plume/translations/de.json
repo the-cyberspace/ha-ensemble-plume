@@ -2,17 +2,17 @@
   "config": {
     "step": {
       "user": {
-        "title": "Ensemble-Fahne hinzufügen",
-        "description": "Lädt alle 3 Stunden das ECMWF-IFS-Ensemble (51 Member) von der kostenlosen Open-Meteo-API. Die kostenlose API ist nur für nicht-kommerzielle Nutzung ([Bedingungen]({terms_url})). Nur die Koordinaten werden gesendet; standardmäßig auf 0,1° (etwa 10 km) gerundet.",
+        "title": "Ensemble-Vorhersage hinzufügen",
+        "description": "Lädt alle 3 Stunden das ECMWF-IFS-Ensemble (51 Mitglieder) über die kostenlose Open-Meteo-API. Die kostenlose API ist nur für die nicht-kommerzielle Nutzung bestimmt ([Nutzungsbedingungen]({terms_url})). Es werden nur die Koordinaten gesendet, standardmäßig auf 0,1° (etwa 10 km) gerundet.",
         "data": {
           "name": "Name",
           "location": "Standort",
           "round_coordinates": "Koordinaten auf 0,1° runden"
         },
         "data_description": {
-          "name": "Name des Dienstgeräts; Entitäts-IDs beginnen damit.",
-          "location": "Der Vorhersagepunkt. Er muss nicht Ihr Zuhause sein.",
-          "round_coordinates": "Empfohlen: das Modellgitter ist 25 km groß, Runden kostet keine Genauigkeit und sendet einen ungenaueren Standort."
+          "name": "Name des Dienstgeräts; die Entitäts-IDs beginnen damit.",
+          "location": "Der Ort, für den die Vorhersage gilt. Das muss nicht dein Zuhause sein.",
+          "round_coordinates": "Empfohlen: Das Modellgitter hat eine Auflösung von 25 km. Das Runden kostet also keine Genauigkeit und übermittelt einen weniger genauen Standort."
         }
       },
       "reconfigure": {
@@ -22,26 +22,26 @@
           "round_coordinates": "Koordinaten auf 0,1° runden"
         },
         "data_description": {
-          "location": "Der Vorhersagepunkt.",
+          "location": "Der Ort, für den die Vorhersage gilt.",
           "round_coordinates": "Empfohlen (etwa 10 km)."
         }
       },
       "reauth_confirm": {
         "title": "Open-Meteo-API-Schlüssel abgelehnt",
-        "description": "Geben Sie einen gültigen API-Schlüssel ein oder lassen Sie das Feld leer für die kostenlose nicht-kommerzielle API.",
+        "description": "Gib einen gültigen API-Schlüssel ein oder lass das Feld leer, um die kostenlose, nicht-kommerzielle API zu nutzen.",
         "data": {
           "api_key": "API-Schlüssel"
         },
         "data_description": {
-          "api_key": "Aus Ihrem Open-Meteo-Abonnement."
+          "api_key": "Aus deinem Open-Meteo-Abonnement."
         }
       }
     },
     "error": {
       "cannot_connect": "Die Open-Meteo-API ist nicht erreichbar.",
-      "invalid_response": "Der Server antwortete nicht wie die Open-Meteo-Ensemble-API.",
+      "invalid_response": "Die Antwort des Servers entspricht nicht der Open-Meteo-Ensemble-API.",
       "invalid_api_key": "Der API-Schlüssel wurde abgelehnt.",
-      "unknown": "Unerwarteter Fehler."
+      "unknown": "Unerwarteter Fehler"
     },
     "abort": {
       "already_configured": "Dieser Standort ist bereits eingerichtet.",
@@ -52,10 +52,10 @@
   "options": {
     "step": {
       "init": {
-        "title": "Optionen Ensemble-Fahne",
+        "title": "Optionen der Ensemble-Vorhersage",
         "data": {
           "forecast_days": "Vorhersagetage",
-          "dunkelflaute": "Dunkelflaute-Vorhersage (Heuristik)",
+          "dunkelflaute": "Dunkelflaute-Vorhersage (Faustregel)",
           "dunkelflaute_threshold": "Dunkelflaute-Schwelle",
           "price_entity": "Strompreis-Entität (optional)",
           "price_threshold": "Preisschwelle (optional)",
@@ -64,21 +64,21 @@
         },
         "data_description": {
           "forecast_days": "1 bis 15 Tage. Weniger Tage bedeuten einen kleineren Download.",
-          "dunkelflaute": "Fügt Wind in 100 m und Globalstrahlung hinzu. Pro Member zählt ein Tag als Dunkelflaute, wenn der mittlere Wind in 100 m unter 18 km/h und die Strahlung unter 35 % eines klaren Tages liegt. Eine Faustregel, keine offizielle Definition.",
-          "dunkelflaute_threshold": "Anteil der Member, ab dem Binärsensor und Empfehlung einen Tag als Dunkelflaute zählen.",
-          "price_entity": "Wenn gesetzt, ist der Dunkelflaute-Sensor nur an, solange dieser Preis die Preisschwelle erreicht.",
+          "dunkelflaute": "Fragt zusätzlich den Wind in 100 m Höhe und die Globalstrahlung ab. Pro Mitglied zählt ein Tag als Dunkelflaute, wenn der mittlere Wind in 100 m Höhe unter 18 km/h und die Einstrahlung unter 35 % eines wolkenlosen Tages bleibt. Das ist eine Faustregel, keine offizielle Definition.",
+          "dunkelflaute_threshold": "Anteil der Mitglieder, ab dem der Binärsensor und die Empfehlung einen Tag als Dunkelflaute-Tag werten.",
+          "price_entity": "Wenn gesetzt, ist der Dunkelflaute-Binärsensor nur eingeschaltet, solange dieser Preis die Preisschwelle erreicht oder überschreitet.",
           "price_threshold": "In der Einheit der Preis-Entität.",
-          "api_key": "Nur für kommerzielle Nutzung mit Open-Meteo-Abo; dann wird der Kundenserver genutzt.",
+          "api_key": "Nur für die kommerzielle Nutzung mit einem Open-Meteo-Abonnement; dann wird der Kundenserver verwendet.",
           "base_url": "Für einen selbst gehosteten Open-Meteo-Server, z. B. http://192.0.2.10:8080. Leer: der öffentliche Server."
         }
       }
     },
     "error": {
       "cannot_connect": "Der Server ist nicht erreichbar.",
-      "invalid_response": "Der Server antwortete nicht wie die Open-Meteo-Ensemble-API.",
+      "invalid_response": "Die Antwort des Servers entspricht nicht der Open-Meteo-Ensemble-API.",
       "invalid_api_key": "Der API-Schlüssel wurde abgelehnt.",
-      "invalid_url": "Geben Sie eine URL mit http:// oder https:// ein.",
-      "unknown": "Unerwarteter Fehler."
+      "invalid_url": "Gib eine URL ein, die mit http:// oder https:// beginnt.",
+      "unknown": "Unerwarteter Fehler"
     }
   },
   "entity": {
@@ -106,7 +106,7 @@
     },
     "sensor": {
       "forecast": {
-        "name": "Fahne aktualisiert"
+        "name": "Ensemble-Vorhersage aktualisiert"
       },
       "max_temperature_tomorrow": {
         "name": "Höchsttemperatur morgen"
@@ -118,7 +118,7 @@
         "name": "Niederschlag morgen"
       },
       "sunshine_tomorrow": {
-        "name": "Sonnenstunden morgen"
+        "name": "Sonnenscheindauer morgen"
       },
       "rain_chance_tomorrow": {
         "name": "Regenwahrscheinlichkeit morgen"
@@ -130,16 +130,16 @@
         "name": "Schneewahrscheinlichkeit morgen"
       },
       "storm_chance_tomorrow": {
-        "name": "Wahrscheinlichkeit Sturmböen morgen"
+        "name": "Sturmböenwahrscheinlichkeit morgen"
       },
       "thunder_chance_tomorrow": {
-        "name": "Gewitterrisiko morgen"
+        "name": "Gewitterwahrscheinlichkeit morgen"
       },
       "slippery_chance_tomorrow": {
         "name": "Glättewahrscheinlichkeit morgen"
       },
       "confident_until": {
-        "name": "Sicher bis"
+        "name": "Verlässlich bis"
       },
       "first_frost": {
         "name": "Erster Frosttag"
@@ -157,7 +157,7 @@
         "name": "Dunkelflaute-Empfehlung",
         "state": {
           "normal": "Normal",
-          "prepare": "Vorbereiten: jetzt laden und flexible Verbraucher nutzen",
+          "prepare": "Vorbereiten: jetzt laden und flexible Verbraucher einplanen",
           "save": "Sparen: Verbrauch verschieben, wenig Wind und Sonne"
         }
       }
@@ -168,16 +168,16 @@
       "message": "Open-Meteo hat den API-Schlüssel abgelehnt."
     },
     "rate_limited": {
-      "message": "Open-Meteo antwortete 'zu viele Anfragen' (HTTP 429)."
+      "message": "Open-Meteo antwortete mit „zu viele Anfragen“ (HTTP 429)."
     },
     "update_failed": {
-      "message": "Die Fahne konnte nicht aktualisiert werden: {error}"
+      "message": "Die Ensemble-Vorhersage konnte nicht aktualisiert werden: {error}"
     }
   },
   "issues": {
     "rate_limited": {
       "title": "Open-Meteo-Limit erreicht",
-      "description": "Open-Meteo antwortete HTTP 429. Die kostenlose API erlaubt weniger als 10.000 Aufrufe pro Tag und IP-Adresse; andere Software hinter derselben IP zählt mit. Die Integration versucht es alle 3 Stunden erneut; diese Meldung verschwindet nach dem nächsten erfolgreichen Update."
+      "description": "Open-Meteo antwortete mit HTTP 429. Die kostenlose API erlaubt bis zu 10.000 Aufrufe pro Tag und IP-Adresse; andere Software hinter derselben IP-Adresse zählt mit. Die Integration versucht es alle 3 Stunden erneut; diese Meldung verschwindet nach der nächsten erfolgreichen Aktualisierung."
     }
   }
 }

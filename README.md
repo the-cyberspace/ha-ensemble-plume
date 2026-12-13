@@ -134,7 +134,7 @@ days: 10                 # 3-15
 show_tabs: true          # buttons to switch views
 show_strip: true         # weather icon, max/min and rain chance per day
 title: Plume             # empty string: no title
-language: nl             # en, nl, de; default: your Home Assistant language
+language: nl             # en, nl, de, fr; default: your Home Assistant language
 ```
 
 Colours follow your theme. Override them with `--ensemble-plume-temperature-color`,
@@ -214,6 +214,42 @@ actions:
 1. **Settings → Devices & services → Ensemble plume → ⋮ → Delete** for each location.
 2. Remove the integration in the Marketplace (or delete `custom_components/ensemble_plume`) and restart Home
    Assistant. Remove any cards of type `custom:ensemble-plume-card` from your dashboards.
+
+## Languages
+
+The integration (setup, options, entity names, errors and repairs) and the card (including its editor and error
+messages) are available in:
+
+| Language | Integration | Card |
+|---|---|---|
+| English | ✓ | ✓ |
+| Nederlands (Dutch) | ✓ | ✓ |
+| Deutsch (German) | ✓ | ✓ |
+| Français (French) | ✓ | ✓ |
+
+Home Assistant picks the language of your user profile; the card can be forced to a language with `language:`.
+Other languages fall back to English.
+
+### Contributing a translation
+
+1. Copy `custom_components/ensemble_plume/translations/en.json` to `<language code>.json` and translate the values,
+   not the keys. Keep placeholders such as `{error}` and `{terms_url}` unchanged.
+2. Add the same language to the `I18N` object in `custom_components/ensemble_plume/frontend/ensemble-plume-card.js`
+   and to the language picker of the editor.
+3. Follow the wording of Home Assistant itself in your language (see the Home Assistant
+   [translation guide](https://contributors.home-assistant.io/core/integrations/translations/)).
+4. Run `pytest tests/test_translations.py`: it fails on missing or extra keys and on changed placeholders. Then open a
+   pull request.
+
+## Nederlands
+
+Ensemble plume (Ensemblepluim) zet het ECMWF-ensemble (51 leden, 15 dagen) van Open-Meteo om in een weerpluim:
+waaiergrafieken voor temperatuur, neerslag en windstoten, dagkansen op regen, vorst, sneeuw, stormstoten, onweer en
+gladheid, een "zeker tot"-datum en een optionele duisterluwte-verwachting (Dunkelflaute: weinig wind en zon). De
+kaart wordt automatisch geladen. Installeer via **Instellingen → Marketplace** (of handmatig, zie
+[Installation](#installation)) en voeg de integratie toe via **Instellingen → Apparaten & diensten**. De integratie
+en de kaart zijn volledig in het Nederlands beschikbaar. De gratis API van Open-Meteo is alleen voor niet-commercieel
+gebruik.
 
 ## Data and licences
 

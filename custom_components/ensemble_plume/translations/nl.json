@@ -3,15 +3,15 @@
     "step": {
       "user": {
         "title": "Ensemblepluim toevoegen",
-        "description": "Haalt elke 3 uur het ECMWF IFS-ensemble (51 leden) op bij de gratis API van Open-Meteo. De gratis API is alleen voor niet-commercieel gebruik ([voorwaarden]({terms_url})). Alleen de coördinaten worden verstuurd; standaard afgerond op 0,1° (ongeveer 10 km).",
+        "description": "Haalt elke 3 uur het ECMWF IFS-ensemble (51 leden) op bij de gratis API van Open-Meteo. De gratis API is alleen voor niet-commercieel gebruik ([voorwaarden]({terms_url})). Alleen de coördinaten worden verstuurd, standaard afgerond op 0,1° (ongeveer 10 km).",
         "data": {
           "name": "Naam",
           "location": "Locatie",
           "round_coordinates": "Coördinaten afronden op 0,1°"
         },
         "data_description": {
-          "name": "Naam van het dienst-apparaat; entiteit-ID's beginnen hiermee.",
-          "location": "Het verwachtingspunt. Dat hoeft niet je huis te zijn.",
+          "name": "Naam van het dienstapparaat; entiteits-ID's beginnen hiermee.",
+          "location": "Het punt waarvoor de verwachting geldt. Dat hoeft niet je huis te zijn.",
           "round_coordinates": "Aanbevolen: het modelrooster is 25 km, dus afronden kost geen nauwkeurigheid en verstuurt een minder precieze locatie."
         }
       },
@@ -22,13 +22,13 @@
           "round_coordinates": "Coördinaten afronden op 0,1°"
         },
         "data_description": {
-          "location": "Het verwachtingspunt.",
+          "location": "Het punt waarvoor de verwachting geldt.",
           "round_coordinates": "Aanbevolen (ongeveer 10 km)."
         }
       },
       "reauth_confirm": {
-        "title": "Open-Meteo API-sleutel geweigerd",
-        "description": "Vul een geldige API-sleutel in, of laat het leeg voor de gratis niet-commerciële API.",
+        "title": "Open-Meteo-API-sleutel geweigerd",
+        "description": "Vul een geldige API-sleutel in, of laat het veld leeg om de gratis niet-commerciële API te gebruiken.",
         "data": {
           "api_key": "API-sleutel"
         },
@@ -39,12 +39,12 @@
     },
     "error": {
       "cannot_connect": "Kan de Open-Meteo-API niet bereiken.",
-      "invalid_response": "De server antwoordde niet zoals de Open-Meteo Ensemble-API.",
+      "invalid_response": "Het antwoord van de server lijkt niet op dat van de Open-Meteo Ensemble-API.",
       "invalid_api_key": "De API-sleutel is geweigerd.",
-      "unknown": "Onverwachte fout."
+      "unknown": "Onverwachte fout"
     },
     "abort": {
-      "already_configured": "Deze locatie is al ingesteld.",
+      "already_configured": "Deze locatie is al geconfigureerd.",
       "reconfigure_successful": "De locatie is gewijzigd.",
       "reauth_successful": "De API-sleutel is bijgewerkt."
     }
@@ -54,9 +54,9 @@
       "init": {
         "title": "Opties ensemblepluim",
         "data": {
-          "forecast_days": "Verwachtingsdagen",
-          "dunkelflaute": "Duisterluwte-verwachting (heuristiek)",
-          "dunkelflaute_threshold": "Duisterluwte-drempel",
+          "forecast_days": "Aantal verwachtingsdagen",
+          "dunkelflaute": "Duisterluwteverwachting (vuistregel)",
+          "dunkelflaute_threshold": "Duisterluwtedrempel",
           "price_entity": "Stroomprijs-entiteit (optioneel)",
           "price_threshold": "Prijsdrempel (optioneel)",
           "api_key": "API-sleutel (optioneel)",
@@ -64,21 +64,21 @@
         },
         "data_description": {
           "forecast_days": "1 tot 15 dagen. Minder dagen betekent een kleinere download.",
-          "dunkelflaute": "Voegt wind op 100 m en zonnestraling toe aan het verzoek. Per lid telt een dag als duisterluwte als de gemiddelde wind op 100 m onder 18 km/u blijft en de straling onder 35 % van een heldere dag. Dit is een vuistregel, geen officiële definitie.",
-          "dunkelflaute_threshold": "Aandeel leden vanaf waar de binaire sensor en het advies een dag als duisterluwte tellen.",
-          "price_entity": "Indien ingesteld is de duisterluwte-sensor alleen aan zolang deze prijs op of boven de prijsdrempel ligt.",
+          "dunkelflaute": "Vraagt ook de wind op 100 m hoogte en de zonnestraling op. Per lid telt een dag als duisterluwte als de gemiddelde wind op 100 m onder 18 km/u blijft en de straling onder 35 % van een heldere dag. Dit is een vuistregel, geen officiële definitie.",
+          "dunkelflaute_threshold": "Aandeel leden vanaf waar de binaire sensor en het advies een dag als duisterluwtedag tellen.",
+          "price_entity": "Als dit is ingesteld, staat de binaire duisterluwtesensor alleen aan zolang deze prijs op of boven de prijsdrempel ligt.",
           "price_threshold": "In de eenheid van de prijs-entiteit.",
-          "api_key": "Alleen voor commercieel gebruik met een Open-Meteo-abonnement; dan wordt de klantserver gebruikt.",
-          "base_url": "Voor een zelf-gehoste Open-Meteo-server, bijvoorbeeld http://192.0.2.10:8080. Leeg: de openbare server."
+          "api_key": "Alleen voor commercieel gebruik met een Open-Meteo-abonnement; dan wordt de klantenserver gebruikt.",
+          "base_url": "Voor een zelfgehoste Open-Meteo-server, bijvoorbeeld http://192.0.2.10:8080. Leeg: de openbare server."
         }
       }
     },
     "error": {
       "cannot_connect": "Kan de server niet bereiken.",
-      "invalid_response": "De server antwoordde niet zoals de Open-Meteo Ensemble-API.",
+      "invalid_response": "Het antwoord van de server lijkt niet op dat van de Open-Meteo Ensemble-API.",
       "invalid_api_key": "De API-sleutel is geweigerd.",
       "invalid_url": "Vul een URL in die begint met http:// of https://.",
-      "unknown": "Onverwachte fout."
+      "unknown": "Onverwachte fout"
     }
   },
   "entity": {
@@ -133,7 +133,7 @@
         "name": "Kans op stormstoten morgen"
       },
       "thunder_chance_tomorrow": {
-        "name": "Onweerskans morgen"
+        "name": "Kans op onweer morgen"
       },
       "slippery_chance_tomorrow": {
         "name": "Kans op gladheid morgen"
@@ -157,7 +157,7 @@
         "name": "Duisterluwte-advies",
         "state": {
           "normal": "Normaal",
-          "prepare": "Voorbereiden: nu laden en flexibel verbruik draaien",
+          "prepare": "Voorbereiden: nu laden en flexibel verbruik inplannen",
           "save": "Zuinig: verbruik uitstellen, weinig wind en zon"
         }
       }
@@ -176,8 +176,8 @@
   },
   "issues": {
     "rate_limited": {
-      "title": "Open-Meteo-limiet bereikt",
-      "description": "Open-Meteo antwoordde HTTP 429. De gratis API staat minder dan 10.000 calls per dag per IP-adres toe; andere software achter hetzelfde IP-adres telt mee. De integratie probeert het elke 3 uur opnieuw; deze melding verdwijnt na de volgende geslaagde update."
+      "title": "Limiet van Open-Meteo bereikt",
+      "description": "Open-Meteo antwoordde met HTTP 429. De gratis API staat tot 10.000 aanroepen per dag per IP-adres toe, en andere software achter hetzelfde IP-adres telt mee. De integratie probeert het elke 3 uur opnieuw; deze melding verdwijnt na de volgende geslaagde update."
     }
   }
 }
