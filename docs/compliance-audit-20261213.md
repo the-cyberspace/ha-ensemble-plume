@@ -1,176 +1,178 @@
-# Compliance-audit ha-ensemble-plume — 13 december 2026
+# Compliance audit ha-ensemble-plume — 13 December 2026
 
-Licenties, gebruiksvoorwaarden, dataverbruik, code/IP, privacy, Home Assistant-richtlijnen en Marketplace-eisen.
-Gecontroleerd tegen versie 0.1.0. Alle bronnen zijn geraadpleegd op **13-12-2026**. Dit is geen juridisch advies,
-maar een controle tegen de primaire bronnen.
+Licences, terms of use, data usage, code/IP, privacy, Home Assistant guidelines and Marketplace requirements.
+Checked against version 0.1.0. All sources were consulted on **13 December 2026**. This is not legal advice, but a
+check against the primary sources.
 
-Legenda: **OK** = voldoet · **ONZEKER** = niet schriftelijk bevestigd · **OPEN** = kan pas als de repo openbaar is ·
-**NIET OK** = mag zo niet.
+Legend: **OK** = compliant · **UNCERTAIN** = not confirmed in writing · **OPEN** = only possible once the repo is
+public · **NOT OK** = not allowed as is.
 
-## 0. Samenvatting
+## 0. Summary
 
-| # | Onderwerp | Oordeel |
+| # | Topic | Verdict |
 |---|---|---|
-| 1 | Datalicenties en naamsvermelding | OK — Open-Meteo CC BY 4.0 (link naast de data in de kaart) en ECMWF-verklaring (bron, licentie, disclaimer, "gewijzigd") |
-| 2 | Gebruiksvoorwaarden Open-Meteo | OK voor niet-commercieel thuisgebruik; commercieel alleen met API-sleutel of eigen server (beide als optie) · ONZEKER: exacte "call-weging" van een ensembleverzoek is niet gepubliceerd |
-| 3 | ECMWF-voorwaarden | OK voor naamsvermelding · ONZEKER: ECMWF noemt een "service agreement" voor diensten; de dienst is hier Open-Meteo, niet deze integratie |
-| 4 | Dataverbruik en belasting | OK — 1 verzoek per 3 uur per locatie, 70–106 kB; de kaart haalt niets op |
-| 5 | Code-licentie en IP | OK — MIT, geen code van derden, eigen SVG |
-| 6 | Privacy (AVG) | OK — alleen afgeronde coördinaten (0,1°) naar Open-Meteo; geen persoonsgegevens van de maker in repo, historie of afbeeldingen |
-| 7 | HA-richtlijnen (integratie + kaart) | OK — Bronze/Silver/Gold-regels ingevuld in `quality_scale.yaml`, hassfest 0 fouten, 42 tests 100 % dekking, sandbox-test 0 consolefouten |
-| 8 | Marketplace | OK lokaal · OPEN: hacs/action draait pas als de repo openbaar is; catalogus-PR pas na groene run + nieuwe release |
+| 1 | Data licences and attribution | OK — Open-Meteo CC BY 4.0 (link next to the data in the card) and ECMWF statement (source, licence, disclaimer, "modified") |
+| 2 | Open-Meteo terms of use | OK for non-commercial home use; commercial only with an API key or own server (both available as options) · UNCERTAIN: the exact "call weighting" of an ensemble request is not published |
+| 3 | ECMWF terms | OK for attribution · UNCERTAIN: ECMWF mentions a "service agreement" for services; the service here is Open-Meteo, not this integration |
+| 4 | Data usage and load | OK — 1 request per 3 hours per location, 70–106 kB; the card fetches nothing |
+| 5 | Code licence and IP | OK — MIT, no third-party code, own SVG |
+| 6 | Privacy (GDPR) | OK — only rounded coordinates (0.1°) to Open-Meteo; no personal data of the maker in repo, history or images |
+| 7 | HA guidelines (integration + card) | OK — Bronze/Silver/Gold rules filled in in `quality_scale.yaml`, hassfest 0 errors, 42 tests 100 % coverage, sandbox test 0 console errors |
+| 8 | Marketplace | OK locally · OPEN: hacs/action only runs once the repo is public; catalogue PR only after a green run + new release |
 
-## 1. Datalicenties
+## 1. Data licences
 
-De integratie gebruikt één endpoint: `https://ensemble-api.open-meteo.com/v1/ensemble` (of de klantserver
-`customer-ensemble-api.open-meteo.com` met API-sleutel, of een eigen server). De kaart doet **geen** netwerkverzoeken
-(`scripts/check_release.py` faalt op `fetch(`/`XMLHttpRequest` in de kaart; in de sandbox gemeten: 0 externe
-verzoeken van de kaart).
+The integration uses one endpoint: `https://ensemble-api.open-meteo.com/v1/ensemble` (or the customer server
+`customer-ensemble-api.open-meteo.com` with an API key, or an own server). The card makes **no** network requests
+(`scripts/check_release.py` fails on `fetch(`/`XMLHttpRequest` in the card; measured in the sandbox: 0 external
+requests from the card).
 
-| Bron | Licentie (primaire bron) | Eis | Invulling |
+| Source | Licence (primary source) | Requirement | Implementation |
 |---|---|---|---|
-| Open-Meteo Ensemble API | <https://open-meteo.com/en/licence>: "API data are offered under Attribution 4.0 International (CC BY 4.0)"; "You must include a link next to any location Open-Meteo data are displayed"; CC BY: credit, licentielink, "indicate if changes were made" | link naast de data, licentie, bewerkingen | Kaart: "Weather data by Open-Meteo.com" (link `https://open-meteo.com/`) + "CC BY 4.0" (link) + "statistics computed by Ensemble plume" onder elke weergave. Entiteiten: `attribution`. Bewerkingen in THIRD_PARTY_NOTICES. **OK** |
-| ECMWF IFS ensemble (open data) | <https://www.ecmwf.int/en/forecasts/datasets/open-data>: "governed by the Creative Commons CC-BY-4.0 licence and the ECMWF Terms of Use"; ENS (`stream=enfo`, control + perturbed) valt eronder. <https://apps.ecmwf.int/datasets/licences/general/>: voor diensten "This service is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF)", bron `www.ecmwf.int`, licentieverklaring, disclaimer, aanduiding van wijzigingen | volledige verklaring + disclaimer + "gewijzigd" | Kaart: link "based on data and products of ECMWF" naar de open-data-pagina. README en THIRD_PARTY_NOTICES: volledige ECMWF-verklaring, disclaimer letterlijk, "The data was modified". **OK** |
+| Open-Meteo Ensemble API | <https://open-meteo.com/en/licence>: "API data are offered under Attribution 4.0 International (CC BY 4.0)"; "You must include a link next to any location Open-Meteo data are displayed"; CC BY: credit, licence link, "indicate if changes were made" | link next to the data, licence, modifications | Card: "Weather data by Open-Meteo.com" (link `https://open-meteo.com/`) + "CC BY 4.0" (link) + "statistics computed by Ensemble plume" under every view. Entities: `attribution`. Modifications in THIRD_PARTY_NOTICES. **OK** |
+| ECMWF IFS ensemble (open data) | <https://www.ecmwf.int/en/forecasts/datasets/open-data>: "governed by the Creative Commons CC-BY-4.0 licence and the ECMWF Terms of Use"; ENS (`stream=enfo`, control + perturbed) is covered. <https://apps.ecmwf.int/datasets/licences/general/>: for services "This service is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF)", source `www.ecmwf.int`, licence statement, disclaimer, indication of changes | full statement + disclaimer + "modified" | Card: link "based on data and products of ECMWF" to the open data page. README and THIRD_PARTY_NOTICES: full ECMWF statement, disclaimer verbatim, "The data was modified". **OK** |
 
-Verschil met de KNMI-pluim: die bestaat uit ECMWF-producten onder KNMI's eigen voorwaarden en mag niet opnieuw
-gepubliceerd worden. Deze integratie toont alleen eigen statistiek op CC BY-data, met bronvermelding.
+Difference from the KNMI plume: that consists of ECMWF products under KNMI's own terms and may not be republished.
+This integration only shows its own statistics on CC BY data, with attribution.
 
-## 2. Gebruiksvoorwaarden Open-Meteo
+## 2. Open-Meteo terms of use
 
-Bron: <https://open-meteo.com/en/terms> (13-12-2026).
+Source: <https://open-meteo.com/en/terms> (13 December 2026).
 
-- "You may only use the free API services for non-commercial purposes." Als niet-commercieel genoemd: "Personal home
-  automation purposes" en "Private or non-profit websites or apps that do not have subscriptions or advertising".
-  De integratie is gratis, zonder reclame of abonnement. **OK**
-- Limieten: "Less than 10'000 API calls per day, 5'000 per hour and 600 per minute" en 300.000 per maand;
-  "Rate limits are applied by IP addresses and application". Elke installatie heeft een eigen IP.
-- Zware verzoeken tellen als meerdere calls (ensemble-docs: een voorbeeldverzoek is "equivalent to 4.0 calls"). De
-  exacte formule is niet gepubliceerd (**ONZEKER**). Zelfs bij een (ruim geschat) gewicht van 50 per verzoek is
-  dat 8 × 50 = 400 calls per dag per locatie, ver onder 10.000.
-- Commercieel gebruik: API-sleutel (`apikey`, server met prefix `customer-`) of een eigen Open-Meteo-server. Beide
-  zijn opties in de integratie; de README en de config flow noemen de voorwaarde met link. **OK**
-- "We reserve the right to block applications and IP addresses that misuse our service": de integratie stuurt een
-  eigen `User-Agent` (`HomeAssistant-ensemble-plume (+repo-URL)`), zodat Open-Meteo haar kan herkennen. Bij HTTP
-  429 komt er een reparatiemelding en wordt pas bij het volgende interval opnieuw geprobeerd (geen retry-storm).
-  **OK**
-- Een echte API-sleutel is niet getest (geen abonnement). Foutafhandeling (401/403 of 400 met "key" in de reden →
-  herauthenticatie) is alleen met nagebootste antwoorden getest. **ONZEKER**, vermeld in README "Known limitations".
+- "You may only use the free API services for non-commercial purposes." Listed as non-commercial: "Personal home
+  automation purposes" and "Private or non-profit websites or apps that do not have subscriptions or advertising".
+  The integration is free, without advertising or subscription. **OK**
+- Limits: "Less than 10'000 API calls per day, 5'000 per hour and 600 per minute" and 300,000 per month;
+  "Rate limits are applied by IP addresses and application". Each installation has its own IP.
+- Heavy requests count as several calls (ensemble docs: an example request is "equivalent to 4.0 calls"). The
+  exact formula is not published (**UNCERTAIN**). Even with a (generously estimated) weight of 50 per request, that
+  is 8 × 50 = 400 calls per day per location, far below 10,000.
+- Commercial use: API key (`apikey`, server with prefix `customer-`) or an own Open-Meteo server. Both are options
+  in the integration; the README and the config flow mention the condition with a link. **OK**
+- "We reserve the right to block applications and IP addresses that misuse our service": the integration sends its
+  own `User-Agent` (`HomeAssistant-ensemble-plume (+repo-URL)`), so Open-Meteo can recognise it. On HTTP 429 a
+  repair issue is raised and the next attempt only happens at the next interval (no retry storm). **OK**
+- A real API key has not been tested (no subscription). Error handling (401/403 or 400 with "key" in the reason →
+  reauthentication) has only been tested with mocked responses. **UNCERTAIN**, mentioned in README "Known
+  limitations".
 
 ## 3. ECMWF
 
-- Licentie en naamsvermelding: zie §1. **OK**
-- De ECMWF-licentiepagina noemt een "service agreement" voor diensten die op ECMWF-data bouwen. Hier levert
-  Open-Meteo de dienst (en heeft die relatie); de integratie haalt bij Open-Meteo op en toont het resultaat alleen
-  aan de eigen gebruiker in diens eigen Home Assistant. Geen herverspreiding door de maker. **ONZEKER** (niet
-  schriftelijk bevestigd); optioneel kan Open-Meteo of ECMWF hierover gemaild worden.
+- Licence and attribution: see §1. **OK**
+- The ECMWF licence page mentions a "service agreement" for services built on ECMWF data. Here Open-Meteo provides
+  the service (and has that relationship); the integration fetches from Open-Meteo and only shows the result to its
+  own user in their own Home Assistant. No redistribution by the maker. **UNCERTAIN** (not confirmed in writing);
+  optionally Open-Meteo or ECMWF can be emailed about this.
 
-## 4. Dataverbruik en belasting
+## 4. Data usage and load
 
-Gemeten op 13-12-2026 met de demolocatie Utrecht (52,1 / 5,1), curl met gzip:
+Measured on 13 December 2026 with the demo location Utrecht (52.1 / 5.1), curl with gzip:
 
-| Verzoek | Variabelen | Dagen | Gecomprimeerd |
+| Request | Variables | Days | Compressed |
 |---|---|---|---|
-| Standaard | 8 (temperatuur, neerslag, windstoten, sneeuwval, zonuren, CAPE, bodemtemperatuur, weercode) | 15 | 71.699 B |
-| Met duisterluwte | 10 (+ wind 100 m, straling) | 15 | 105.753 B |
-| Test in de config flow | 1 | 1 | < 2 kB |
+| Default | 8 (temperature, precipitation, wind gusts, snowfall, sunshine duration, CAPE, soil temperature, weather code) | 15 | 71,699 B |
+| With Dunkelflaute | 10 (+ wind 100 m, radiation) | 15 | 105,753 B |
+| Test in the config flow | 1 | 1 | < 2 kB |
 
-- Interval vast op 3 uur (ECMWF draait elke 6 uur): 8 verzoeken per dag = 0,57–0,85 MB per dag per locatie.
-- 1.000 installaties = 8.000 verzoeken per dag in totaal, verspreid over 1.000 IP's.
-- Opnieuw opstarten van HA = 1 extra verzoek. Middernacht schuift "morgen" door zonder nieuw verzoek
-  (`async_track_time_change`, getest).
-- Grote attributen (`days` ~6 kB, `series` ~7 kB) staan in `_unrecorded_attributes`; ze gaan niet de database in.
-  In de sandbox: state-object van de pluimsensor 10,5 kB.
-- De kaart doet 0 verzoeken (sandbox: 0 externe verzoeken in alle weergaven; de enige externe verzoeken tijdens het
-  testen waren HA's eigen voorbeeldplaatjes in de kaartkiezer van `demo.home-assistant.io`).
+- Interval fixed at 3 hours (ECMWF runs every 6 hours): 8 requests per day = 0.57–0.85 MB per day per location.
+- 1,000 installations = 8,000 requests per day in total, spread over 1,000 IPs.
+- Restarting HA = 1 extra request. At midnight "tomorrow" moves on without a new request
+  (`async_track_time_change`, tested).
+- Large attributes (`days` ~6 kB, `series` ~7 kB) are in `_unrecorded_attributes`; they do not go into the database.
+  In the sandbox: state object of the plume sensor 10.5 kB.
+- The card makes 0 requests (sandbox: 0 external requests in all views; the only external requests during testing
+  were HA's own preview images in the card picker from `demo.home-assistant.io`).
 
-## 5. Code-licentie en IP
+## 5. Code licence and IP
 
-- MIT (`LICENSE`), commercieel gebruik niet beperkt, zoals de Marketplace eist. **OK**
-- Geen bibliotheken van derden: de integratie gebruikt alleen Home Assistant (aiohttp via
-  `async_get_clientsession`); de kaart is eigen JavaScript met eigen SVG (geen plotly, geen Lit-bundel).
-- Herbruikte kennis: de berekeningen (percentielen, kansdrempels, duisterluwte-regel) zijn opnieuw geschreven op basis
-  van het eigen pluimscript van de maker; geen code van anderen. De helder-hemelbenadering volgt de openbare FAO-56
-  formules (Allen et al., 1998, vgl. 21–25), vermeld in THIRD_PARTY_NOTICES.
-- Merknamen: Open-Meteo, ECMWF en Home Assistant alleen voor bronvermelding; "No endorsement" in README en notices.
-- Brand-afbeeldingen zijn zelf gemaakt (`scripts/make_brand.py`, Pillow, DejaVu Sans Bold — vrije letter, het
-  lettertype zit niet in de repo, alleen de gerenderde tekst).
+- MIT (`LICENSE`), commercial use not restricted, as the Marketplace requires. **OK**
+- No third-party libraries: the integration only uses Home Assistant (aiohttp via `async_get_clientsession`); the
+  card is own JavaScript with own SVG (no plotly, no Lit bundle).
+- Reused knowledge: the calculations (percentiles, probability thresholds, Dunkelflaute rule) were rewritten from
+  the maker's own plume script; no code from others. The clear-sky approximation follows the public FAO-56
+  formulas (Allen et al., 1998, eq. 21–25), mentioned in THIRD_PARTY_NOTICES.
+- Trademarks: Open-Meteo, ECMWF and Home Assistant only for attribution; "No endorsement" in README and notices.
+- Brand images are self-made (`scripts/make_brand.py`, Pillow, DejaVu Sans Bold — a free font; the font is not in
+  the repo, only the rendered text).
 
-## 6. Privacy (AVG)
+## 6. Privacy (GDPR)
 
-- Naar Open-Meteo gaan: coördinaten (standaard afgerond op 0,1°, ~10 km; uit te zetten), variabelen, aantal dagen,
-  tijdzone, optioneel de API-sleutel; plus het IP-adres van de installatie (onvermijdelijk). Geen account, geen
-  telemetrie. README beschrijft dit.
-- Diagnostiek: breedte/lengte, API-sleutel, eigen server-URL en prijs-entiteit worden geredigeerd (getest).
-- De pluimsensor bevat geen locatie-attribuut (bewust verwijderd).
-- Repo: alleen de demolocatie Utrecht (centrum, openbaar). Gecontroleerd met grep op persoonlijke termen van de
-  maker (naam, domein, woonplaats, station, IP-reeks, eigen paden): 0 treffers. De schermafbeeldingen zijn
-  uitsnedes van alleen de kaart (sandbox-HA, demolocatie); geen HA-zijbalk, geen ontdekte apparaten.
-- Het documentatie-IP in voorbeelden is `192.0.2.10` (TEST-NET-1, RFC 5737).
+- Sent to Open-Meteo: coordinates (rounded to 0.1° by default, ~10 km; can be turned off), variables, number of
+  days, time zone, optionally the API key; plus the IP address of the installation (unavoidable). No account, no
+  telemetry. The README describes this.
+- Diagnostics: latitude/longitude, API key, own server URL and price entity are redacted (tested).
+- The plume sensor has no location attribute (removed on purpose).
+- Repo: only the demo location Utrecht (city centre, public). Checked with grep for personal terms of the maker
+  (name, domain, town, station, IP range, own paths): 0 hits. The screenshots are crops of only the card (sandbox
+  HA, demo location); no HA sidebar, no discovered devices.
+- The documentation IP in examples is `192.0.2.10` (TEST-NET-1, RFC 5737).
 
-## 7. Home Assistant-richtlijnen
+## 7. Home Assistant guidelines
 
-Bronnen: <https://contributors.home-assistant.io/core/quality-scale/rules/>,
-<https://contributors.home-assistant.io/core/entities/state-attributes/>, custom-card- en card-editor-documentatie.
+Sources: <https://contributors.home-assistant.io/core/quality-scale/rules/>,
+<https://contributors.home-assistant.io/core/entities/state-attributes/>, custom card and card editor documentation.
 
-### 7.1 Integratie (Integration Quality Scale)
+### 7.1 Integration (Integration Quality Scale)
 
-| Niveau | Regels | Status |
+| Level | Rules | Status |
 |---|---|---|
-| Bronze (20) | config-flow + test-coverage, test-before-configure/setup, unique-config-entry (afgeronde locatie), entity-unique-id, has-entity-name, runtime-data, appropriate-polling (3 h), brands (`brand/` met icon/logo, licht+donker, 1x+2x), common-modules, docs-* (README), action-setup/docs-actions (geen acties: exempt) | OK |
-| Silver (10) | config-entry-unloading, entity-unavailable, log-when-unavailable (coordinator), parallel-updates (0), reauthentication-flow (bij geweigerde API-sleutel), test-coverage (100 %), integration-owner, docs-installation/configuration-parameters | OK |
-| Gold (21) | devices (service-apparaat), diagnostics, entity-category (diagnostisch), entity-device-class, entity-disabled-by-default (4 minder gebruikte kansen), entity-translations, exception-translations, icon-translations (`icons.json`, alle 24 mdi-iconen bestaan in HA's iconList.json), reconfiguration-flow, repair-issues (HTTP 429), docs-data-update/examples/known-limitations/troubleshooting/use-cases; discovery/dynamic/stale devices: exempt | OK |
-| Platinum (3) | async-dependency, inject-websession, strict-typing (mypy strict 0 fouten) | OK |
+| Bronze (20) | config-flow + test-coverage, test-before-configure/setup, unique-config-entry (rounded location), entity-unique-id, has-entity-name, runtime-data, appropriate-polling (3 h), brands (`brand/` with icon/logo, light+dark, 1x+2x), common-modules, docs-* (README), action-setup/docs-actions (no actions: exempt) | OK |
+| Silver (10) | config-entry-unloading, entity-unavailable, log-when-unavailable (coordinator), parallel-updates (0), reauthentication-flow (when the API key is rejected), test-coverage (100 %), integration-owner, docs-installation/configuration-parameters | OK |
+| Gold (21) | devices (service device), diagnostics, entity-category (diagnostic), entity-device-class, entity-disabled-by-default (4 less used probabilities), entity-translations, exception-translations, icon-translations (`icons.json`, all 24 mdi icons exist in HA's iconList.json), reconfiguration-flow, repair-issues (HTTP 429), docs-data-update/examples/known-limitations/troubleshooting/use-cases; discovery/dynamic/stale devices: exempt | OK |
+| Platinum (3) | async-dependency, inject-websession, strict-typing (mypy strict 0 errors) | OK |
 
-- Geen YAML-configuratie (`config_entry_only_config_schema`, ADR-0010). **OK**
-- hassfest (Docker-image `ghcr.io/home-assistant/hassfest`, lokaal): 0 fouten, 0 waarschuwingen (na het rechtzetten
-  van de logo-hoogte 128/256 px). **OK**
-- Tests: pytest + `pytest-homeassistant` 2026.12.2 (de opvolger van pytest-homeassistant-custom-component),
-  42 tests, 100 % dekking; ruff en mypy strict schoon.
-- Vertalingen: en, nl, de (config/options/reauth/reconfigure, entiteiten, enum-staten, exceptions, issues).
+- No YAML configuration (`config_entry_only_config_schema`, ADR-0010). **OK**
+- hassfest (Docker image `ghcr.io/home-assistant/hassfest`, locally): 0 errors, 0 warnings (after correcting the
+  logo height to 128/256 px). **OK**
+- Tests: pytest + `pytest-homeassistant` 2026.12.2 (the successor of pytest-homeassistant-custom-component),
+  42 tests, 100 % coverage; ruff and mypy strict clean.
+- Translations: en, nl, de (config/options/reauth/reconfigure, entities, enum states, exceptions, issues).
 
-### 7.2 Kaart
+### 7.2 Card
 
-- `setConfig` gooit een fout bij ongeldige `entity`/`view`/`days`; `hass`-setter rendert alleen opnieuw als het
-  state-object, de taal of het thema verandert; `getCardSize`, `getGridOptions` (hoogte volgt de inhoud),
-  `getStubConfig` (zoekt de pluimsensor zelf), `getConfigForm` met vertaalde labels; `window.customCards` met
-  `preview: true`; `ha-card` en theme-variabelen; taal via `hass.locale` (en/nl/de) of optie `language`. **OK**
-- Toegankelijkheid: SVG met `role="img"` en `aria-label`, tabs met `role="tab"`/`aria-selected`, focus-zichtbaar. **OK**
-- Volle weekdagnamen in strook, tabel en tooltip.
+- `setConfig` throws an error on an invalid `entity`/`view`/`days`; the `hass` setter only re-renders when the
+  state object, the language or the theme changes; `getCardSize`, `getGridOptions` (height follows the content),
+  `getStubConfig` (finds the plume sensor itself), `getConfigForm` with translated labels; `window.customCards` with
+  `preview: true`; `ha-card` and theme variables; language via `hass.locale` (en/nl/de) or the `language` option.
+  **OK**
+- Accessibility: SVG with `role="img"` and `aria-label`, tabs with `role="tab"`/`aria-selected`, visible focus.
+  **OK**
+- Full weekday names in the strip, table and tooltip.
 
 ## 8. Marketplace
 
-Bronnen: <https://www.hacs.xyz/docs/publish/include/>, …/integration/, …/start/.
+Sources: <https://www.hacs.xyz/docs/publish/include/>, …/integration/, …/start/.
 
-| Eis | Status |
+| Requirement | Status |
 |---|---|
-| Eén integratie per repo in `custom_components/ensemble_plume/` | OK |
+| One integration per repo in `custom_components/ensemble_plume/` | OK |
 | `manifest.json`: domain, documentation, issue_tracker, codeowners, name, version | OK |
-| `hacs.json` met `name` (+ `homeassistant` 2026.12.0); alleen gedocumenteerde sleutels | OK (`render_readme` weggehaald: staat niet in de lijst) |
-| Brand-map met minstens `icon.png` | OK |
-| Geen domeinconflict met core (`ensemble_plume` bestaat niet in core) | OK |
-| MIT-licentie | OK |
-| hassfest groen | OK (lokaal; CI-job aanwezig) |
-| hacs/action groen | **OPEN** — kan alleen op een openbare repo; job slaat over zolang de repo privé is |
-| Beschrijving, topics, issues aan | Gezet bij het aanmaken van de repo |
-| Echte GitHub-release na groene acties | v0.1.0 binnen de privérepo; voor de catalogus is na openbaar maken + groene hacs/action een nieuwe release nodig |
-| Kaart meegeleverd door de integratie (geen aparte plugin-categorie) | OK — `add_extra_js_url` + statisch pad `/ensemble_plume/ensemble-plume-card.js?v=<hash>` |
+| `hacs.json` with `name` (+ `homeassistant` 2026.12.0); only documented keys | OK (`render_readme` removed: it is not in the list) |
+| Brand folder with at least `icon.png` | OK |
+| No domain conflict with core (`ensemble_plume` does not exist in core) | OK |
+| MIT licence | OK |
+| hassfest green | OK (locally; CI job present) |
+| hacs/action green | **OPEN** — only possible on a public repo; the job is skipped while the repo is private |
+| Description, topics, issues enabled | Set when the repo was created |
+| Real GitHub release after green actions | v0.1.0 inside the private repo; for the catalogue a new release is needed after going public + a green hacs/action |
+| Card shipped by the integration (no separate plugin category) | OK — `add_extra_js_url` + static path `/ensemble_plume/ensemble-plume-card.js?v=<hash>` |
 
-## 9. Sandbox-test (lege HA 2026.12.2, LXC 107, container `plume-ha`)
+## 9. Sandbox test (empty HA 2026.12.2, LXC 107, container `plume-ha`)
 
-- Installatie als custom component, onboarding, locatie Utrecht.
-- Config flow via de echte UI-dialoog (en/nl): formulier met beschrijving + voorwaardenlink, standaard afronding aan;
-  aanmaken → entry `loaded`, 13 entiteiten (4 standaard uit), opties → duisterluwte aan → 5 extra entiteiten.
-- Kaart: in "Kaart toevoegen" gevonden (en: "Ensemble plume", nl: "Ensemblepluim"), stub kiest de pluimsensor,
-  editor + preview werken, opslaan OK.
-- Alle vijf weergaven in en/nl/de, licht/donker, desktop/mobiel: **0 consolefouten**, 0 externe verzoeken, tooltip
-  en tabknoppen werken.
-- README-voorbeeldautomations: `check_config` schoon.
-- De sandbox ging alleen online tijdens de tests (`sandbox-online` onder `flock`), daarna weer uit.
+- Installed as a custom component, onboarding, location Utrecht.
+- Config flow via the real UI dialog (en/nl): form with description + terms link, rounding on by default;
+  creating → entry `loaded`, 13 entities (4 off by default), options → Dunkelflaute on → 5 extra entities.
+- Card: found in "Add card" (en: "Ensemble plume", nl: "Ensemblepluim"), the stub picks the plume sensor,
+  editor + preview work, saving OK.
+- All five views in en/nl/de, light/dark, desktop/mobile: **0 console errors**, 0 external requests, tooltip
+  and tab buttons work.
+- README example automations: `check_config` clean.
+- The sandbox was only online during the tests (`sandbox-online` under `flock`), then offline again.
 
-## 10. Checklist voor openbaar maken
+## 10. Checklist for going public
 
-1. Akkoord van de eigenaar van de repo.
-2. Repo openbaar → Validate-workflow: hacs/action moet groen zijn.
-3. Marketplace-installatie testen via een GitHub-gekoppelde Marketplace (sandbox), zoals bij sun-shadow-card.
-4. Nieuwe release (v0.1.1) na groene run; daarna pas eventueel een catalogus-PR (hacs/default), alleen met akkoord van de eigenaar.
-5. Optioneel: Open-Meteo (en/of ECMWF) mailen over call-weging en "service agreement" (concept, niet verstuurd).
+1. Approval from the repo owner.
+2. Repo public → Validate workflow: hacs/action must be green.
+3. Test the Marketplace installation via a GitHub-linked Marketplace (sandbox), as with sun-shadow-card.
+4. New release (v0.1.1) after a green run; only then possibly a catalogue PR (hacs/default), only with the owner's approval.
+5. Optional: email Open-Meteo (and/or ECMWF) about call weighting and the "service agreement" (draft, not sent).
