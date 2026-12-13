@@ -20,6 +20,24 @@ A Home Assistant integration that turns the **ECMWF IFS ensemble (51 members, 15
 The data comes from the free [Open-Meteo Ensemble API](https://open-meteo.com/en/docs/ensemble-api). The
 integration fetches it every 3 hours; the card itself makes no network requests.
 
+## Installation
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ha-ensemble-plume&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ensemble_plume)
+
+### Home Assistant Marketplace
+
+1. Open **Settings → Marketplace**, search for **Ensemble plume** and install it. Until the integration is listed in
+   the Marketplace catalog, add `https://github.com/the-cyberspace/ha-ensemble-plume` as a custom repository of
+   type **Integration**.
+2. Restart Home Assistant.
+
+### Manual
+
+1. Download the latest [release](https://github.com/the-cyberspace/ha-ensemble-plume/releases).
+2. Copy `custom_components/ensemble_plume` into the `custom_components` folder of your Home Assistant configuration.
+3. Restart Home Assistant.
+
 ## What you can do with it
 
 - **See how sure the forecast is.** The fan shows at a glance whether next weekend is settled or still open.
@@ -79,24 +97,6 @@ Screenshots from a clean Home Assistant 2026.12 test instance, with public demo 
 </picture>
 
 *The setup dialog.*
-
-## Installation
-
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ha-ensemble-plume&category=integration)
-[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ensemble_plume)
-
-### Home Assistant Marketplace
-
-1. Open **Settings → Marketplace**, search for **Ensemble plume** and install it. Until the integration is listed in
-   the Marketplace catalog, add `https://github.com/the-cyberspace/ha-ensemble-plume` as a custom repository of
-   type **Integration**.
-2. Restart Home Assistant.
-
-### Manual
-
-1. Download the latest [release](https://github.com/the-cyberspace/ha-ensemble-plume/releases).
-2. Copy `custom_components/ensemble_plume` into the `custom_components` folder of your Home Assistant configuration.
-3. Restart Home Assistant.
 
 ## Setup
 
