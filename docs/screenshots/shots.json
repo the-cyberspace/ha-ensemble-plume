@@ -1,0 +1,39 @@
+{
+  "shots": [
+    {
+      "name": "temperature-and-gusts",
+      "alt": "Ensemble plume card for a public demo location (Utrecht city centre): temperature and wind gusts as a median line with the 50 % and 90 % bands for 10 days, with a day strip",
+      "wait": 6,
+      "columns": 2,
+      "cards": [
+        {
+          "type": "custom:ensemble-plume-card",
+          "entity": "sensor.utrecht_plume_updated",
+          "title": "Utrecht",
+          "view": "temperature",
+          "days": 10
+        },
+        {
+          "type": "custom:ensemble-plume-card",
+          "entity": "sensor.utrecht_plume_updated",
+          "title": "Utrecht",
+          "view": "gusts",
+          "days": 10
+        }
+      ]
+    },
+    {
+      "name": "days-table",
+      "alt": "Table view for 15 days: daily maximum and minimum, precipitation, the chances of rain, frost, snow, storm, thunder and slippery roads, and sunshine hours",
+      "wait": 6,
+      "card": {
+        "type": "custom:ensemble-plume-card",
+        "entity": "sensor.utrecht_plume_updated",
+        "title": "Utrecht",
+        "view": "days",
+        "days": 15,
+        "show_tabs": false
+      }
+    }
+  ]
+}

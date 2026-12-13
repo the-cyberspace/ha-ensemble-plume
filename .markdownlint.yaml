@@ -5,3 +5,6 @@ MD024:
   siblings_only: true
 # Compact table separators (|---|) are used throughout.
 MD060: false
+# Light and dark README images use <picture>.
+MD033:
+  allowed_elements: [picture, source, img]

@@ -40,13 +40,17 @@ actions:
       message: "Frost likely tomorrow: cover the plants."
 ```
 
-![Ensemble plume card, temperature view: median line with 50 % and 90 % bands for 10 days and a day strip, for a public demo location (Utrecht city centre)](docs/images/demo-temperature.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/temperature-and-gusts-dark.png">
+  <img alt="Ensemble plume card for a public demo location (Utrecht city centre): temperature and wind gusts as a median line with the 50 % and 90 % bands for 10 days, with a day strip" src="docs/images/temperature-and-gusts-light.png">
+</picture>
 
-![Ensemble plume card, wind gust view with the fan widening after day 5](docs/images/demo-gusts.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/days-table-dark.png">
+  <img alt="Table view for 15 days: daily maximum and minimum, precipitation, the chances of rain, frost, snow, storm, thunder and slippery roads, and sunshine hours" src="docs/images/days-table-light.png">
+</picture>
 
-![Ensemble plume card, table view with daily maximum, minimum, precipitation and chances for 15 days](docs/images/demo-days.png)
-
-The screenshots show a real forecast for a public location (Utrecht city centre, 52.1° N 5.1° E) from 13 December
+The images show a real forecast for a public location (Utrecht city centre, 52.1° N 5.1° E) from 13 December
 2026. Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
 
 > **Free API = non-commercial use only.** Open-Meteo's free API may be used for non-commercial purposes such as
