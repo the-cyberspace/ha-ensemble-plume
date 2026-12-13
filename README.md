@@ -57,6 +57,24 @@ The images show a real forecast for a public location (Utrecht city centre, 52.1
 > personal home automation ([terms](https://open-meteo.com/en/terms)). For commercial use, get an Open-Meteo API
 > subscription and enter the key in the options, or run your own Open-Meteo server.
 
+## How it looks in Home Assistant
+
+Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
+  <img alt="The Ensemble plume integration page in Home Assistant with its icon and one entry for the demo location Utrecht" src="docs/images/integration-page-light.png" width="720">
+</picture>
+
+*The integration page, with the integration's own icon.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-location-dark.png">
+  <img alt="Setup dialog: a name, the location on a map and the option to round the coordinates" src="docs/images/setup-location-light.png" width="480">
+</picture>
+
+*The setup dialog.*
+
 ## Installation
 
 ### Home Assistant Marketplace

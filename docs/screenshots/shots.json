@@ -34,6 +34,28 @@
         "days": 15,
         "show_tabs": false
       }
+    },
+    {
+      "name": "integration-page",
+      "kind": "page",
+      "path": "config/integrations/integration/ensemble_plume",
+      "max_height": 460,
+      "alt": "The Ensemble plume integration page in Home Assistant with its icon and one entry for the demo location Utrecht"
+    },
+    {
+      "name": "setup-location",
+      "kind": "flow",
+      "alt": "Setup dialog: a name, the location on a map and the option to round the coordinates",
+      "flow": {
+        "domain": "ensemble_plume",
+        "actions": [
+          {
+            "data": {
+              "name": "Utrecht"
+            }
+          }
+        ]
+      }
     }
   ]
 }
