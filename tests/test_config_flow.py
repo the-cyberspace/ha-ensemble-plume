@@ -197,6 +197,7 @@ async def test_options_api_key(hass: HomeAssistant, api: AiohttpClientMocker) ->
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options[CONF_BASE_URL] == "http://192.0.2.10:8080/"
+    await hass.async_block_till_done()
 
 
 async def test_reconfigure(hass: HomeAssistant, api: AiohttpClientMocker) -> None:
@@ -238,6 +239,7 @@ async def test_reconfigure(hass: HomeAssistant, api: AiohttpClientMocker) -> Non
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
+    await hass.async_block_till_done()
     assert entry.data[CONF_LATITUDE] == 51.9
     assert entry.unique_id == "51.9000,4.5000"
 
@@ -256,6 +258,7 @@ async def test_reconfigure_same_location(
         },
     )
     assert result["reason"] == "reconfigure_successful"
+    await hass.async_block_till_done()
     assert entry.data[CONF_ROUND_COORDINATES] is False
 
 
