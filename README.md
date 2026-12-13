@@ -1,0 +1,230 @@
+# Ensemble plume
+
+A Home Assistant integration that turns the **ECMWF IFS ensemble (51 members, 15 days)** into a weather plume:
+
+- **Fan charts** for temperature, precipitation and wind gusts: the median plus the band in which 50 % and 90 % of
+  the members fall. A narrow fan means a confident forecast; a wide fan means anything can happen.
+- **Daily chances** as the share of members: rain (≥ 1 mm), frost, snow, storm gusts, thunderstorm risk and
+  slippery roads, with sunshine hours and the 10–90 % range of the maximum temperature.
+- **"Confident until"**: the last day before the members spread more than 3 °C on the maximum temperature.
+- **Dunkelflaute option** (heuristic): the chance of a dark, windless day, when wind and solar power are low and
+  electricity tends to be expensive. Optional link to your own electricity price entity.
+- **A bundled dashboard card** with its own SVG charts, a day strip, a table and a visual editor. It is loaded
+  automatically; you do not need to add a resource.
+
+The data comes from the free [Open-Meteo Ensemble API](https://open-meteo.com/en/docs/ensemble-api). The
+integration fetches it every 3 hours; the card itself makes no network requests.
+
+## What you can do with it
+
+- **See how sure the forecast is.** The fan shows at a glance whether next weekend is settled or still open.
+- **Act on chances, not on one number.** Cover the plants when at least 60 % of the members bring frost, or charge a
+  home battery the day before a likely Dunkelflaute.
+- **Plan outdoor work.** The day strip and the table show rain chance, gusts and sunshine for 15 days.
+
+Minimal example: add the card (it is loaded automatically) and an automation that uses a sensor.
+
+```yaml
+type: custom:ensemble-plume-card
+entity: sensor.ensemble_plume_plume_updated
+```
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.ensemble_plume_chance_of_frost_tomorrow
+    above: 60
+actions:
+  - action: notify.notify
+    data:
+      message: "Frost likely tomorrow: cover the plants."
+```
+
+![Ensemble plume card, temperature view: median line with 50 % and 90 % bands for 10 days and a day strip, for a public demo location (Utrecht city centre)](docs/images/demo-temperature.png)
+
+![Ensemble plume card, wind gust view with the fan widening after day 5](docs/images/demo-gusts.png)
+
+![Ensemble plume card, table view with daily maximum, minimum, precipitation and chances for 15 days](docs/images/demo-days.png)
+
+The screenshots show a real forecast for a public location (Utrecht city centre, 52.1° N 5.1° E) from 13 December
+2026. Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
+
+> **Free API = non-commercial use only.** Open-Meteo's free API may be used for non-commercial purposes such as
+> personal home automation ([terms](https://open-meteo.com/en/terms)). For commercial use, get an Open-Meteo API
+> subscription and enter the key in the options, or run your own Open-Meteo server.
+
+## Installation
+
+### Home Assistant Marketplace
+
+1. Open **Settings → Marketplace**, search for **Ensemble plume** and install it. Until the integration is listed in
+   the Marketplace catalog, add `https://github.com/the-cyberspace/ha-ensemble-plume` as a custom repository of
+   type **Integration**.
+2. Restart Home Assistant.
+
+### Manual
+
+1. Download the latest [release](https://github.com/the-cyberspace/ha-ensemble-plume/releases).
+2. Copy `custom_components/ensemble_plume` into the `custom_components` folder of your Home Assistant configuration.
+3. Restart Home Assistant.
+
+## Setup
+
+**Settings → Devices & services → Add integration → Ensemble plume.**
+
+| Field | Meaning |
+|---|---|
+| Name | Name of the service device. Entity IDs start with it, for example `sensor.ensemble_plume_chance_of_frost_tomorrow` with the default name. |
+| Location | The forecast point. The default is the location of your Home Assistant; it does not have to be your home. |
+| Round coordinates to 0.1° | On by default. The model grid is 25 km, so rounding to about 10 km loses nothing and sends a less precise location. |
+
+The setup makes one small test request. Each location can be added once. To move a location later, use
+**Reconfigure** on the integration entry.
+
+### Options
+
+| Option | Default | Meaning |
+|---|---|---|
+| Forecast days | 15 | 1–15 days. Fewer days means a smaller download. |
+| Dunkelflaute forecast | off | Adds wind at 100 m and solar irradiance to the request and creates the Dunkelflaute entities. |
+| Dunkelflaute threshold | 50 % | Share of members from which a day counts as Dunkelflaute for the binary sensor and the advice. |
+| Electricity price entity | – | Optional. The Dunkelflaute binary sensor is then only on while this price is at or above the price threshold. |
+| Price threshold | – | In the unit of the price entity. |
+| API key | – | Only for commercial use with an Open-Meteo subscription. The customer server is used then. |
+| Server URL | – | For a self-hosted Open-Meteo server, for example `http://192.0.2.10:8080`. Empty: the public server. |
+
+## Entities
+
+All entities belong to one service device per location.
+
+| Entity | Unit | Notes |
+|---|---|---|
+| Plume updated | timestamp | Diagnostic. Time of the last fetch. Its attributes `days` and `series` hold the tables for the card; they are **not recorded** in the history. |
+| Maximum / minimum temperature tomorrow | °C | Median of the members; attributes `p10`, `p90`. |
+| Precipitation tomorrow | mm | Median daily sum; attribute `p90`. |
+| Sunshine tomorrow | h | Median; attributes `p10`, `p90`. |
+| Chance of rain / frost tomorrow | % | Share of members with ≥ 1 mm / a minimum below 0 °C. |
+| Chance of snow / storm gusts / slippery roads, thunderstorm risk tomorrow | % | Disabled by default. Snow ≥ 0.5 cm; gusts ≥ 75 km/h; precipitation while air or soil is at or below 0 °C; CAPE ≥ 500 J/kg. |
+| Confident until | date | Last day before the 10–90 % spread of the maximum temperature reaches 3 °C. Unknown when even today is uncertain. |
+| First frost day | date | First day on which at least half of the members have frost. Unknown when there is none. |
+
+With the Dunkelflaute option:
+
+| Entity | Unit | Notes |
+|---|---|---|
+| Dunkelflaute chance today / tomorrow / next 3 days | % | "Next 3 days" is the highest of today and the next two days. |
+| Dunkelflaute advice | enum | `normal`, `prepare` (a Dunkelflaute day follows within 2 days: charge a home battery or run flexible loads now) or `save` (today: shift usage). |
+| Dunkelflaute today | on/off | Today's chance at or above the threshold (and, with a price entity, the price at or above the price threshold). |
+
+**The Dunkelflaute rule is a heuristic, not an official definition.** Per member, a day counts when the daily mean
+wind at 100 m stays below 18 km/h (5 m/s, where wind turbines deliver little) and the solar irradiance stays below
+35 % of a clear day at that latitude and date. The clear-day value is an approximation (extraterrestrial irradiance
+× 0.72). The thresholds were tuned on a few winter days in the Netherlands; they say nothing about the actual power
+mix or prices in your country.
+
+## The card
+
+The card appears in **Add card** as **Ensemble plume**. Pick the **Plume updated** sensor; the rest is optional.
+
+```yaml
+type: custom:ensemble-plume-card
+entity: sensor.ensemble_plume_plume_updated
+view: temperature        # temperature, precipitation, gusts, days, dunkelflaute
+days: 10                 # 3-15
+show_tabs: true          # buttons to switch views
+show_strip: true         # weather icon, max/min and rain chance per day
+title: Plume             # empty string: no title
+language: nl             # en, nl, de; default: your Home Assistant language
+```
+
+Colours follow your theme. Override them with `--ensemble-plume-temperature-color`,
+`--ensemble-plume-precipitation-color`, `--ensemble-plume-gusts-color` and `--ensemble-plume-dunkelflaute-color`.
+The credit line ("Weather data by Open-Meteo.com", licence link) is required by the data licence; keep it visible,
+also in screenshots.
+
+**Google Cast** only loads dashboard resources. To cast the card, add a resource with the URL
+`/ensemble_plume/ensemble-plume-card.js` (type module).
+
+## Examples
+
+Notify the evening before a likely frost night:
+
+```yaml
+triggers:
+  - trigger: time
+    at: "20:00:00"
+conditions:
+  - condition: numeric_state
+    entity_id: sensor.ensemble_plume_chance_of_frost_tomorrow
+    above: 60
+actions:
+  - action: notify.notify
+    data:
+      message: >-
+        Frost likely tonight ({{ states('sensor.ensemble_plume_chance_of_frost_tomorrow') }} % of the members).
+```
+
+Charge a home battery before a Dunkelflaute day:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: sensor.ensemble_plume_dunkelflaute_advice
+    to: prepare
+actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.battery_grid_charging
+```
+
+## Data updates and data use
+
+- One request every 3 hours (ECMWF runs every 6 hours). With the default 8 variables and 15 days, one answer is
+  about 70 kB compressed (about 105 kB with the Dunkelflaute option): 0.6–0.9 MB per day per location. Open-Meteo
+  counts such a heavy request as several API calls; even so, one location stays far below the free limits
+  (10,000 calls per day per IP address).
+- Only the (rounded) coordinates, the variable names, the forecast length and your time zone are sent, plus the API
+  key if you set one. The integration sends a `User-Agent` that names the integration; no account, no telemetry.
+- The large tables are kept out of the recorder (`_unrecorded_attributes`).
+- When Open-Meteo answers HTTP 429 ("too many requests"), a repair issue appears and the integration tries again at
+  the next interval.
+
+## Known limitations
+
+- 51 members give chances in steps of about 2 %. The ensemble has a 25 km grid: local effects (coast, hills, cities,
+  showers) are smoothed. Chances are model chances, not calibrated probabilities.
+- ECMWF data is 3-hourly up to 6 days and 6-hourly after that; Open-Meteo interpolates it to hours.
+- Fog and visibility are not in the ensemble. "Slippery roads" and "thunderstorm risk" are rules of thumb.
+- Days run in the time zone of Home Assistant.
+- An optional API key has not been tested against a real subscription by the author; refused keys start a
+  re-authentication.
+
+## Troubleshooting
+
+- **Setup says it cannot reach the API**: check the internet connection of Home Assistant and whether
+  `ensemble-api.open-meteo.com` is blocked by a firewall or DNS filter.
+- **Entities are unavailable**: the last fetch failed; see the log. Enable debug logging with
+  `custom_components.ensemble_plume` in the logger settings.
+- **Repair "Open-Meteo rate limit reached"**: other software behind the same IP address also uses Open-Meteo, or
+  many locations are configured. It disappears after the next successful update.
+- **The card says the entity is not found**: pick the **Plume updated** sensor (diagnostic) in the card editor.
+
+## Removal
+
+1. **Settings → Devices & services → Ensemble plume → ⋮ → Delete** for each location.
+2. Remove the integration in the Marketplace (or delete `custom_components/ensemble_plume`) and restart Home
+   Assistant. Remove any cards of type `custom:ensemble-plume-card` from your dashboards.
+
+## Data and licences
+
+- Weather data: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+  based on the [ECMWF](https://www.ecmwf.int/en/forecasts/datasets/open-data) IFS ensemble (open data,
+  CC BY 4.0). The integration derives statistics (percentiles, chances) from the members; see
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- This service is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF).
+  ECMWF does not accept any liability whatsoever for any error or omission in the data, their availability, or for
+  any loss or damage arising from their use.
+- Code: [MIT](LICENSE).
+
+This is an independent project. It is not made, endorsed or supported by Open-Meteo, ECMWF or the Home Assistant
+project.

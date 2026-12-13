@@ -1,0 +1,183 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add an ensemble plume",
+        "description": "Fetches the ECMWF IFS ensemble (51 members) from the free Open-Meteo API every 3 hours. The free API is for non-commercial use only ([terms]({terms_url})). Only the coordinates are sent; by default they are rounded to 0.1° (about 10 km).",
+        "data": {
+          "name": "Name",
+          "location": "Location",
+          "round_coordinates": "Round coordinates to 0.1°"
+        },
+        "data_description": {
+          "name": "Name of the service device; entity IDs start with it.",
+          "location": "The forecast point. It does not have to be your home.",
+          "round_coordinates": "Recommended: the model grid is 25 km, so rounding costs no accuracy and sends less precise location data."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the location",
+        "data": {
+          "location": "Location",
+          "round_coordinates": "Round coordinates to 0.1°"
+        },
+        "data_description": {
+          "location": "The forecast point.",
+          "round_coordinates": "Recommended (about 10 km)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Open-Meteo API key refused",
+        "description": "Enter a valid API key, or leave it empty to use the free non-commercial API.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "From your Open-Meteo subscription."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the Open-Meteo API.",
+      "invalid_response": "The server did not answer like the Open-Meteo Ensemble API.",
+      "invalid_api_key": "The API key was refused.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This location is already configured.",
+      "reconfigure_successful": "The location was changed.",
+      "reauth_successful": "The API key was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ensemble plume options",
+        "data": {
+          "forecast_days": "Forecast days",
+          "dunkelflaute": "Dunkelflaute forecast (heuristic)",
+          "dunkelflaute_threshold": "Dunkelflaute threshold",
+          "price_entity": "Electricity price entity (optional)",
+          "price_threshold": "Price threshold (optional)",
+          "api_key": "API key (optional)",
+          "base_url": "Server URL (optional)"
+        },
+        "data_description": {
+          "forecast_days": "1 to 15 days. Fewer days means a smaller download.",
+          "dunkelflaute": "Adds wind at 100 m and solar irradiance to the request. Per member, a day counts as Dunkelflaute when the mean wind at 100 m is below 18 km/h and irradiance is below 35 % of a clear day. This is a rule of thumb, not an official definition.",
+          "dunkelflaute_threshold": "Share of members from which the binary sensor and the advice count a day as Dunkelflaute.",
+          "price_entity": "When set, the Dunkelflaute binary sensor is only on while this price is at or above the price threshold.",
+          "price_threshold": "In the unit of the price entity.",
+          "api_key": "Only for commercial use with an Open-Meteo subscription; the customer server is used then.",
+          "base_url": "For a self-hosted Open-Meteo server, for example http://192.0.2.10:8080. Empty: the public server."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the server.",
+      "invalid_response": "The server did not answer like the Open-Meteo Ensemble API.",
+      "invalid_api_key": "The API key was refused.",
+      "invalid_url": "Enter a URL starting with http:// or https://.",
+      "unknown": "Unexpected error."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "dunkelflaute": {
+        "name": "Dunkelflaute today",
+        "state_attributes": {
+          "chance_today": {
+            "name": "Chance today"
+          },
+          "threshold": {
+            "name": "Threshold"
+          },
+          "method": {
+            "name": "Method"
+          },
+          "price": {
+            "name": "Price"
+          },
+          "price_threshold": {
+            "name": "Price threshold"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "forecast": {
+        "name": "Plume updated"
+      },
+      "max_temperature_tomorrow": {
+        "name": "Maximum temperature tomorrow"
+      },
+      "min_temperature_tomorrow": {
+        "name": "Minimum temperature tomorrow"
+      },
+      "precipitation_tomorrow": {
+        "name": "Precipitation tomorrow"
+      },
+      "sunshine_tomorrow": {
+        "name": "Sunshine tomorrow"
+      },
+      "rain_chance_tomorrow": {
+        "name": "Chance of rain tomorrow"
+      },
+      "frost_chance_tomorrow": {
+        "name": "Chance of frost tomorrow"
+      },
+      "snow_chance_tomorrow": {
+        "name": "Chance of snow tomorrow"
+      },
+      "storm_chance_tomorrow": {
+        "name": "Chance of storm gusts tomorrow"
+      },
+      "thunder_chance_tomorrow": {
+        "name": "Thunderstorm risk tomorrow"
+      },
+      "slippery_chance_tomorrow": {
+        "name": "Chance of slippery roads tomorrow"
+      },
+      "confident_until": {
+        "name": "Confident until"
+      },
+      "first_frost": {
+        "name": "First frost day"
+      },
+      "dunkelflaute_chance_today": {
+        "name": "Dunkelflaute chance today"
+      },
+      "dunkelflaute_chance_tomorrow": {
+        "name": "Dunkelflaute chance tomorrow"
+      },
+      "dunkelflaute_chance_next_3_days": {
+        "name": "Dunkelflaute chance next 3 days"
+      },
+      "dunkelflaute_advice": {
+        "name": "Dunkelflaute advice",
+        "state": {
+          "normal": "Normal",
+          "prepare": "Prepare: charge and run flexible loads now",
+          "save": "Save: shift usage, little wind and sun"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Open-Meteo refused the API key."
+    },
+    "rate_limited": {
+      "message": "Open-Meteo answered 'too many requests' (HTTP 429)."
+    },
+    "update_failed": {
+      "message": "Could not update the plume: {error}"
+    }
+  },
+  "issues": {
+    "rate_limited": {
+      "title": "Open-Meteo rate limit reached",
+      "description": "Open-Meteo answered HTTP 429. The free API allows fewer than 10,000 calls per day per IP address; other software behind the same IP address counts too. The integration keeps trying every 3 hours; this message disappears after the next successful update."
+    }
+  }
+}
