@@ -1,0 +1,5 @@
+# Lines are wrapped by hand at about 120 characters; tables may be longer.
+MD013: false
+# Several sections share sub-headings like "Options".
+MD024:
+  siblings_only: true

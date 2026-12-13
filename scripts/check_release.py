@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Release checks for the integration and its card.
+
+Usage: python3 scripts/check_release.py [--tag vX.Y.Z]
+  - versions in manifest.json, the card and pyproject.toml are the same
+    (and match the tag, when given);
+  - the data credit stays in the card;
+  - no private network addresses or local paths in the shipped files.
+"""
+
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+COMPONENT = ROOT / "custom_components" / "ensemble_plume"
+CARD = COMPONENT / "frontend" / "ensemble-plume-card.js"
+fail = []
+
+manifest = json.loads((COMPONENT / "manifest.json").read_text(encoding="utf-8"))
+card = CARD.read_text(encoding="utf-8")
+m = re.search(r'const EPC_VERSION = "(\d+\.\d+\.\d+)";', card)
+pyproject = re.search(
+    r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M
+)
+versions = {
+    "manifest.json": manifest.get("version"),
+    "card": m.group(1) if m else None,
+    "pyproject.toml": pyproject.group(1) if pyproject else None,
+}
+if len(set(versions.values())) != 1:
+    fail.append(f"versions differ: {versions}")
+if "--tag" in sys.argv:
+    tag = sys.argv[sys.argv.index("--tag") + 1]
+    if tag.lstrip("v") != versions["manifest.json"]:
+        fail.append(f"tag {tag} does not match version {versions['manifest.json']}")
+if f"## {versions['manifest.json']} " not in (ROOT / "CHANGELOG.md").read_text():
+    fail.append("CHANGELOG.md has no section for this version")
+
+for credit in [
+    "https://open-meteo.com/",
+    "Weather data by Open-Meteo.com",
+    "CC BY 4.0",
+]:
+    if credit not in card:
+        fail.append(f"attribution missing in the card: {credit}")
+if "fetch(" in card or "XMLHttpRequest" in card:
+    fail.append("the card must not make network requests")
+
+private_ip = re.compile(
+    r"\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?:\.\d{1,3})?\b"
+)
+for path in sorted(COMPONENT.rglob("*")):
+    if path.suffix not in {".py", ".js", ".json", ".yaml"}:
+        continue
+    text = path.read_text(encoding="utf-8")
+    if private_ip.search(text):
+        fail.append(f"private IP address in {path.relative_to(ROOT)}")
+    for bad in ("/config/", "/local/", "/media/"):
+        if bad in text:
+            fail.append(f"local path {bad} in {path.relative_to(ROOT)}")
+
+if fail:
+    sys.exit("release check failed:\n  " + "\n  ".join(fail))
+print(f"release checks OK ({versions['manifest.json']})")

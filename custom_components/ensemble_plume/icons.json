@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "dunkelflaute": {
+        "default": "mdi:weather-windy-variant",
+        "state": { "on": "mdi:weather-cloudy-alert" }
+      }
+    },
+    "sensor": {
+      "forecast": { "default": "mdi:chart-bell-curve" },
+      "sunshine_tomorrow": { "default": "mdi:weather-sunny" },
+      "rain_chance_tomorrow": { "default": "mdi:weather-rainy" },
+      "frost_chance_tomorrow": { "default": "mdi:snowflake-thermometer" },
+      "snow_chance_tomorrow": { "default": "mdi:weather-snowy" },
+      "storm_chance_tomorrow": { "default": "mdi:weather-windy" },
+      "thunder_chance_tomorrow": { "default": "mdi:weather-lightning" },
+      "slippery_chance_tomorrow": { "default": "mdi:car-traction-control" },
+      "confident_until": { "default": "mdi:calendar-check" },
+      "first_frost": { "default": "mdi:snowflake" },
+      "dunkelflaute_chance_today": { "default": "mdi:weather-cloudy-alert" },
+      "dunkelflaute_chance_tomorrow": { "default": "mdi:weather-cloudy-alert" },
+      "dunkelflaute_chance_next_3_days": { "default": "mdi:weather-cloudy-alert" },
+      "dunkelflaute_advice": {
+        "default": "mdi:lightbulb-on-outline",
+        "state": {
+          "normal": "mdi:check-circle-outline",
+          "prepare": "mdi:battery-charging",
+          "save": "mdi:power-plug-off-outline"
+        }
+      }
+    }
+  }
+}

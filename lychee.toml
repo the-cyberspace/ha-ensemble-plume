@@ -1,0 +1,4 @@
+# Link check (lychee). Links to this repository fail while it is private.
+exclude = ["^https://github.com/the-cyberspace/ha-ensemble-plume", "^http://192\\.0\\.2\\."]
+max_retries = 3
+accept = [200, 429]
