@@ -3,3 +3,5 @@ MD013: false
 # Several sections share sub-headings like "Options".
 MD024:
   siblings_only: true
+# Compact table separators (|---|) are used throughout.
+MD060: false
