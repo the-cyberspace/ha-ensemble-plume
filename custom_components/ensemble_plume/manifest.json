@@ -1,7 +1,6 @@
 {
   "domain": "ensemble_plume",
   "name": "Ensemble plume",
-  "after_dependencies": ["frontend", "http"],
   "categories": ["weather_alerts.forecasts", "energy"],
   "codeowners": ["@the-cyberspace"],
   "config_flow": true,
@@ -11,5 +10,5 @@
   "issue_tracker": "https://github.com/the-cyberspace/ha-ensemble-plume/issues",
   "loggers": ["custom_components.ensemble_plume"],
   "requirements": [],
-  "version": "0.1.3"
+  "version": "0.2.0"
 }

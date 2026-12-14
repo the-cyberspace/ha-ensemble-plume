@@ -1,11 +1,21 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-14)
 
-- Live demo of the card on GitHub Pages (`demo/`, `scripts/build_demo.py`, workflow `Live demo`): the real card with
-  synthetic sample data that goes through the same statistics code as the integration, light and dark mode and a
-  simple editor. The demo makes no requests to Open-Meteo. No changes to the integration or the card.
+**The card moved to [the-cyberspace/ensemble-plume-card](https://github.com/the-cyberspace/ensemble-plume-card).**
+
+- The integration no longer bundles, serves or loads the dashboard card. A Marketplace repository has one category,
+  so the card is now its own **Dashboard** repository. Install it from the Marketplace (or manually) if you use cards
+  of type `custom:ensemble-plume-card`; your dashboards keep working unchanged.
+- Existing installations get a repair message once after the update ("Install the Ensemble plume card
+  separately"), with a link to the card. Config entries move from version 1.1 to 1.2 for this; data and options do
+  not change. New installations get no message.
+- Removed: `frontend.py`, the static path `/ensemble_plume/ensemble-plume-card.js` and the extra JavaScript URL
+  (nothing was stored, so there is nothing left to clean up), and `after_dependencies` on `frontend` and `http`.
+- The live demo of the card moved to <https://the-cyberspace.github.io/ensemble-plume-card/>; the old demo address
+  forwards there.
 - README: status and statistics badges, the main screenshot and a link to the live demo at the top.
+- Entities, attributes and the "Plume updated" sensor that the card reads are unchanged.
 
 ## 0.1.3 (2026-12-13)
 

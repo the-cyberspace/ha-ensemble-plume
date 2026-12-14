@@ -150,10 +150,13 @@ def entry_for(
     options: dict[str, Any] | None = None,
     entry_id: str = "01JENSEMBLEPLUMETEST000000",
     unique_id: str = f"{LAT:.4f},{LON:.4f}",
+    version: tuple[int, int] = (1, 2),
 ) -> MockConfigEntry:
-    """A config entry for the demo location."""
+    """A config entry for the demo location (default: made by this version)."""
     return MockConfigEntry(
         domain=DOMAIN,
+        version=version[0],
+        minor_version=version[1],
         title="Utrecht",
         unique_id=unique_id,
         data={CONF_LATITUDE: LAT, CONF_LONGITUDE: LON, CONF_ROUND_COORDINATES: True},

@@ -1,9 +1,6 @@
-"""Tests of setup, updates, errors, repairs and the card registration."""
+"""Tests of setup, migration, updates, errors and repairs."""
 
 from __future__ import annotations
-
-import re
-from unittest.mock import AsyncMock, MagicMock, patch
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
@@ -13,15 +10,15 @@ from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant.common import async_fire_time_changed
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.ensemble_plume import frontend
 from custom_components.ensemble_plume.const import (
+    CARD_REPOSITORY_URL,
     CONF_API_KEY,
     DOMAIN,
+    ISSUE_CARD_MOVED,
     ISSUE_RATE_LIMITED,
 )
-from custom_components.ensemble_plume.frontend import CARD_URL, DATA_CARD_URL
 
-from .conftest import URL, make_answer, setup_entry
+from .conftest import URL, entry_for, make_answer, setup_entry
 
 TMAX = "sensor.utrecht_maximum_temperature_tomorrow"
 
@@ -110,33 +107,43 @@ async def test_midnight_moves_tomorrow(
     assert hass.states.get(TMAX).state == "12.5"
 
 
-async def test_card_served(hass: HomeAssistant, api: AiohttpClientMocker) -> None:
-    """The card is served by the integration and loaded on every page, once."""
-    hass.config.components.add("frontend")
-    http = MagicMock(async_register_static_paths=AsyncMock())
-    with (
-        patch.object(hass, "http", http),
-        patch.object(frontend, "add_extra_js_url") as add_js,
-    ):
-        await setup_entry(hass)
-        await frontend.async_register_card(hass)
-    (paths,) = http.async_register_static_paths.await_args.args
-    (path,) = paths
-    assert path.url_path == CARD_URL == "/ensemble_plume/ensemble-plume-card.js"
-    assert path.cache_headers is True
-    add_js.assert_called_once()
-    (_, url) = add_js.call_args.args
-    assert re.fullmatch(r"/ensemble_plume/ensemble-plume-card\.js\?v=[0-9a-f]{8}", url)
-    assert hass.data[DATA_CARD_URL] == url
-    text = frontend.CARD_FILE.read_text(encoding="utf-8")
-    assert "https://open-meteo.com/" in text
-    assert "fetch(" not in text  # the card makes no requests of its own
+async def test_new_entry_no_card_issue(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """A new entry (1.2) is set up without the card-moved repair issue."""
+    entry = await setup_entry(hass)
+    assert (entry.version, entry.minor_version) == (1, 2)
+    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_CARD_MOVED) is None
 
 
-async def test_no_frontend(hass: HomeAssistant, api: AiohttpClientMocker) -> None:
-    """Without the frontend nothing is registered."""
-    await setup_entry(hass)
-    assert DATA_CARD_URL not in hass.data
+async def test_migrate_from_bundled_card(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """An entry from 0.1.x (1.1) is migrated to 1.2 and gets the repair issue once."""
+    entry = entry_for(version=(1, 1))
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.minor_version == 2
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_CARD_MOVED)
+    assert issue is not None
+    assert issue.is_persistent and not issue.is_fixable
+    assert issue.severity is ir.IssueSeverity.WARNING
+    assert issue.learn_more_url == CARD_REPOSITORY_URL
+    assert issue.translation_placeholders == {"card_url": CARD_REPOSITORY_URL}
+
+
+async def test_migrate_from_newer_version(
+    hass: HomeAssistant, api: AiohttpClientMocker
+) -> None:
+    """An entry made by a newer major version is left alone (downgrade)."""
+    entry = entry_for(version=(2, 1))
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.MIGRATION_ERROR
+    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_CARD_MOVED) is None
 
 
 async def test_client_errors(

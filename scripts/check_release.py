@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Release checks for the integration and its card.
+"""Release checks for the integration.
 
 Usage: python3 scripts/check_release.py [--tag vX.Y.Z]
-  - versions in manifest.json, the card and pyproject.toml are the same
+  - versions in manifest.json and pyproject.toml are the same
     (and match the tag, when given);
-  - the data credit stays in the card;
+  - the data credit stays in the integration;
+  - the card is not bundled any more (it has its own repository since 0.2.0);
   - no private network addresses or local paths in the shipped files.
 """
 
@@ -15,18 +16,14 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COMPONENT = ROOT / "custom_components" / "ensemble_plume"
-CARD = COMPONENT / "frontend" / "ensemble-plume-card.js"
 fail = []
 
 manifest = json.loads((COMPONENT / "manifest.json").read_text(encoding="utf-8"))
-card = CARD.read_text(encoding="utf-8")
-m = re.search(r'const EPC_VERSION = "(\d+\.\d+\.\d+)";', card)
 pyproject = re.search(
     r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M
 )
 versions = {
     "manifest.json": manifest.get("version"),
-    "card": m.group(1) if m else None,
     "pyproject.toml": pyproject.group(1) if pyproject else None,
 }
 if len(set(versions.values())) != 1:
@@ -38,15 +35,14 @@ if "--tag" in sys.argv:
 if f"## {versions['manifest.json']} " not in (ROOT / "CHANGELOG.md").read_text():
     fail.append("CHANGELOG.md has no section for this version")
 
-for credit in [
-    "https://open-meteo.com/",
-    "Weather data by Open-Meteo.com",
-    "CC BY 4.0",
-]:
-    if credit not in card:
-        fail.append(f"attribution missing in the card: {credit}")
-if "fetch(" in card or "XMLHttpRequest" in card:
-    fail.append("the card must not make network requests")
+const = (COMPONENT / "const.py").read_text(encoding="utf-8")
+for credit in ["https://open-meteo.com/", "Open-Meteo.com", "CC BY 4.0"]:
+    if credit not in const:
+        fail.append(f"attribution missing in const.py: {credit}")
+if (COMPONENT / "frontend").exists() or (COMPONENT / "frontend.py").exists():
+    fail.append(
+        "the card is bundled again: it lives in the-cyberspace/ensemble-plume-card"
+    )
 
 private_ip = re.compile(
     r"\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?:\.\d{1,3})?\b"

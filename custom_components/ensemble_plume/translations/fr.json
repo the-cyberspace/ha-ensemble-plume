@@ -178,6 +178,10 @@
     "rate_limited": {
       "title": "Limite de requêtes Open-Meteo atteinte",
       "description": "Open-Meteo a répondu HTTP 429. L'API gratuite autorise jusqu'à 10 000 appels par jour et par adresse IP, et les autres logiciels derrière la même adresse IP sont aussi comptés. L'intégration réessaie toutes les 3 heures ; ce message disparaît après la prochaine mise à jour réussie."
+    },
+    "card_moved": {
+      "title": "Installez la carte Ensemble plume séparément",
+      "description": "La carte de tableau de bord ne fait plus partie de l'intégration. Elle se trouve désormais dans son propre dépôt : {card_url}\n\nSi vous utilisez des cartes de type `custom:ensemble-plume-card`, installez la **Ensemble plume card** depuis le Marketplace (catégorie Dashboard) ou manuellement, puis rechargez le navigateur. Vos tableaux de bord continuent de fonctionner sans modification. Si vous n'utilisez pas la carte, vous pouvez ignorer ce message."
     }
   }
 }

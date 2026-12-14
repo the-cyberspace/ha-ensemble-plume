@@ -1,5 +1,10 @@
 # Compliance audit ha-ensemble-plume — 13 December 2026
 
+> **Note (0.2.0, 14 December 2026):** the card moved to its own repository,
+> [the-cyberspace/ensemble-plume-card](https://github.com/the-cyberspace/ensemble-plume-card). The card parts of this
+> audit (attribution under every view, no network requests) now apply to that repository and are checked there by
+> `scripts/build.py`.
+
 Licences, terms of use, data usage, code/IP, privacy, Home Assistant guidelines and Marketplace requirements.
 Checked against version 0.1.0. All sources were consulted on **13 December 2026**. This is not legal advice, but a
 check against the primary sources.

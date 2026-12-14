@@ -98,6 +98,8 @@ class EnsemblePlumeConfigFlow(ConfigFlow, domain=DOMAIN):
     """Add a location."""
 
     VERSION = 1
+    # 1.2 (integration 0.2.0): the card moved to its own repository
+    MINOR_VERSION = 2
 
     @staticmethod
     @callback

@@ -42,3 +42,6 @@ DEFAULT_DUNKELFLAUTE_THRESHOLD: Final = 50
 ROUND_DECIMALS: Final = 1
 
 ISSUE_RATE_LIMITED: Final = "rate_limited"
+# Shown once after the update from 0.1.x: the card is no longer bundled.
+ISSUE_CARD_MOVED: Final = "card_moved"
+CARD_REPOSITORY_URL: Final = "https://github.com/the-cyberspace/ensemble-plume-card"

@@ -28,21 +28,17 @@ jobs:
           category: integration
 
   lint:
-    name: Ruff, mypy, card, release checks
+    name: Ruff, mypy, release checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
       - run: pip install -r requirements-test.txt
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy
-      - run: node --check custom_components/ensemble_plume/frontend/ensemble-plume-card.js
       - run: python3 scripts/check_release.py
 
   docs:
