@@ -34,6 +34,7 @@
         configs[i] = { type, ...c };
         try { cards[i].setConfig(configs[i]); cards[i].hass = hass; } catch (e) { console.warn(e); }
         document.getElementById("yaml").textContent = kit.toYaml(configs[i]);
+        document.getElementById("pick").options[i].text = `${i + 1}. view: ${configs[i].view}`;
       },
     });
     document.getElementById("yaml").textContent = kit.toYaml(configs[i]);
