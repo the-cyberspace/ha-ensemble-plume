@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 (2026-12-14)
+
+- The service device now shows the integration version as its software version (*Firmware* / *Software* on the
+  device page), read from the manifest when the entry is set up. Manufacturer (Open-Meteo) and model (ECMWF IFS
+  ensemble, 51 members) are unchanged.
+- Test for the software version and the model of the device.
+
 ## 0.2.0 (2026-12-14)
 
 **The card moved to [the-cyberspace/ensemble-plume-card](https://github.com/the-cyberspace/ensemble-plume-card).**

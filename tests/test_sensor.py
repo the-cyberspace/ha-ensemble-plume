@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
@@ -75,8 +79,20 @@ async def test_disabled_by_default(
     snow = registry.async_get(P + "chance_of_snow_tomorrow")
     assert snow.disabled_by is er.RegistryEntryDisabler.INTEGRATION
     assert registry.async_get(P + "plume_updated").entity_category == "diagnostic"
-    device = registry.async_get(P + "plume_updated").device_id
-    assert device is not None
+    device_id = registry.async_get(P + "plume_updated").device_id
+    assert device_id is not None
+    # The service device shows the integration version as its software version.
+    device = dr.async_get(hass).async_get(device_id)
+    manifest = json.loads(
+        (
+            Path(__file__).parent.parent
+            / "custom_components"
+            / "ensemble_plume"
+            / "manifest.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert device.sw_version == manifest["version"]
+    assert device.model == "ECMWF IFS ensemble, 51 members"
 
 
 async def test_dunkelflaute(

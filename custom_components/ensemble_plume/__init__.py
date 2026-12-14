@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_change
+from homeassistant.loader import async_get_integration
 
 from .const import (
     CARD_REPOSITORY_URL,
@@ -54,6 +55,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: PlumeConfigEntry) -> boo
         hass, entry.options.get(CONF_API_KEY), entry.options.get(CONF_BASE_URL)
     )
     coordinator = PlumeCoordinator(hass, entry, client)
+    # The device shows the version of this integration as its software version.
+    integration = await async_get_integration(hass, DOMAIN)
+    coordinator.integration_version = (
+        str(integration.version) if integration.version else None
+    )
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
 

@@ -94,6 +94,8 @@ class PlumeCoordinator(DataUpdateCoordinator[PlumeData]):
             update_interval=UPDATE_INTERVAL,
         )
         self.client = client
+        # Shown as the software version of the service device (set in setup).
+        self.integration_version: str | None = None
 
     @property
     def latitude(self) -> float:

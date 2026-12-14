@@ -30,6 +30,7 @@ class PlumeEntity(CoordinatorEntity[PlumeCoordinator]):
             manufacturer="Open-Meteo",
             model="ECMWF IFS ensemble, 51 members",
             model_id=MODEL,
+            sw_version=coordinator.integration_version,
             entry_type=DeviceEntryType.SERVICE,
             configuration_url="https://open-meteo.com/en/docs/ensemble-api",
         )
