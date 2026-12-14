@@ -62,7 +62,129 @@ requests.
 2. Copy `custom_components/ensemble_plume` into the `custom_components` folder of your Home Assistant configuration.
 3. Restart Home Assistant.
 
-### The card
+### Dashboard card
+
+The fan charts and the table are a separate dashboard card. Install the
+[Ensemble plume card](https://github.com/the-cyberspace/ensemble-plume-card) from the Marketplace (category
+**Dashboard**) or by hand, see [its installation steps](https://github.com/the-cyberspace/ensemble-plume-card#installation).
+
+[![Open your Home Assistant instance and open the Ensemble plume card in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ensemble-plume-card&category=plugin)
+
+**Updating from 0.1.x:** up to 0.1.3 the integration bundled the card and loaded it automatically. Since 0.2.0 it
+does not, and shows a repair message once as a reminder. Install the card as above; your dashboards keep working
+unchanged.
+
+## What you can do with it
+
+- **See how sure the forecast is.** The fan shows at a glance whether next weekend is settled or still open.
+- **Act on chances, not on one number.** Cover the plants when at least 60 % of the members bring frost, or charge a
+  home battery the day before a likely Dunkelflaute.
+- **Plan outdoor work.** The day strip and the table show rain chance, gusts and sunshine for 15 days.
+
+Minimal example: the [card](https://github.com/the-cyberspace/ensemble-plume-card) and an automation that uses a
+sensor.
+
+```yaml
+type: custom:ensemble-plume-card
+entity: sensor.ensemble_plume_plume_updated
+```
+
+```yaml
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.ensemble_plume_chance_of_frost_tomorrow
+    above: 60
+actions:
+  - action: notify.notify
+    data:
+      message: "Frost likely tomorrow: cover the plants."
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/days-table-dark.png">
+  <img alt="Table view for 15 days: daily maximum and minimum, precipitation, the chances of rain, frost, snow, storm, thunder and slippery roads, and sunshine hours" src="docs/images/days-table-light.png">
+</picture>
+
+The card images on this page show a real forecast for a public location (Utrecht city centre, 52.1° N 5.1° E) from
+13 December 2026. Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
+
+> **Free API = non-commercial use only.** Open-Meteo's free API may be used for non-commercial purposes such as
+> personal home automation ([terms](https://open-meteo.com/en/terms)). For commercial use, get an Open-Meteo API
+> subscription and enter the key in the options, or run your own Open-Meteo server.
+
+## How it looks in Home Assistant
+
+Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
+  <img alt="The Ensemble plume integration page in Home Assistant with its icon and one entry for the demo location Utrecht" src="docs/images/integration-page-light.png" width="720">
+</picture>
+
+*The integration page, with the integration's own icon.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-location-dark.png">
+  <img alt="Setup dialog: a name, the location on a map and the option to round the coordinates" src="docs/images/setup-location-light.png" width="480">
+</picture>
+
+*The setup dialog.*
+
+## Setup
+
+**Settings → Devices & services → Add integration → Ensemble plume.**
+
+| Field | Meaning |
+|---|---|
+| Name | Name of the service device. Entity IDs start with it, for example `sensor.ensemble_plume_chance_of_frost_tomorrow` with the default name. |
+| Location | The forecast point. The default is the location of your Home Assistant; it does not have to be your home. |
+| Round coordinates to 0.1° | On by default. The model grid is 25 km, so rounding to about 10 km loses nothing and sends a less precise location. |
+
+The setup makes one small test request. Each location can be added once. To move a location later, use
+**Reconfigure** on the integration entry.
+
+### Options
+
+| Option | Default | Meaning |
+|---|---|---|
+| Forecast days | 15 | 1–15 days. Fewer days means a smaller download. |
+| Dunkelflaute forecast | off | Adds wind at 100 m and solar irradiance to the request and creates the Dunkelflaute entities. |
+| Dunkelflaute threshold | 50 % | Share of members from which a day counts as Dunkelflaute for the binary sensor and the advice. |
+| Electricity price entity | – | Optional. The Dunkelflaute binary sensor is then only on while this price is at or above the price threshold. |
+| Price threshold | – | In the unit of the price entity. |
+| API key | – | Only for commercial use with an Open-Meteo subscription. The customer server is used then. |
+| Server URL | – | For a self-hosted Open-Meteo server, for example `http://192.0.2.10:8080`. Empty: the public server. |
+
+## Entities
+
+All entities belong to one service device per location.
+
+| Entity | Unit | Notes |
+|---|---|---|
+| Plume updated | timestamp | Diagnostic. Time of the last fetch. Its attributes `days` and `series` hold the tables for the card; they are **not recorded** in the history. |
+| Maximum / minimum temperature tomorrow | °C | Median of the members; attributes `p10`, `p90`. |
+| Precipitation tomorrow | mm | Median daily sum; attribute `p90`. |
+| Sunshine tomorrow | h | Median; attributes `p10`, `p90`. |
+| Chance of rain / frost tomorrow | % | Share of members with ≥ 1 mm / a minimum below 0 °C. |
+| Chance of snow / storm gusts / slippery roads, thunderstorm risk tomorrow | % | Disabled by default. Snow ≥ 0.5 cm; gusts ≥ 75 km/h; precipitation while air or soil is at or below 0 °C; CAPE ≥ 500 J/kg. |
+| Confident until | date | Last day before the 10–90 % spread of the maximum temperature reaches 3 °C. Unknown when even today is uncertain. |
+| First frost day | date | First day on which at least half of the members have frost. Unknown when there is none. |
+
+With the Dunkelflaute option:
+
+| Entity | Unit | Notes |
+|---|---|---|
+| Dunkelflaute chance today / tomorrow / next 3 days | % | "Next 3 days" is the highest of today and the next two days. |
+| Dunkelflaute advice | enum | `normal`, `prepare` (a Dunkelflaute day follows within 2 days: charge a home battery or run flexible loads now) or `save` (today: shift usage). |
+| Dunkelflaute today | on/off | Today's chance at or above the threshold (and, with a price entity, the price at or above the price threshold). |
+
+**The Dunkelflaute rule is a heuristic, not an official definition.** Per member, a day counts when the daily mean
+wind at 100 m stays below 18 km/h (5 m/s, where wind turbines deliver little) and the solar irradiance stays below
+35 % of a clear day at that latitude and date. The clear-day value is an approximation (extraterrestrial irradiance
+× 0.72). The thresholds were tuned on a few winter days in the Netherlands; they say nothing about the actual power
+mix or prices in your country.
+
+## The card
 
 The dashboard card has its own repository: **[the-cyberspace/ensemble-plume-card](https://github.com/the-cyberspace/ensemble-plume-card)**,
 with the installation steps, all options and a [live demo](https://the-cyberspace.github.io/ensemble-plume-card/).
