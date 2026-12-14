@@ -5,6 +5,27 @@
   <img src="custom_components/ensemble_plume/brand/icon.png" alt="Ensemble plume icon: a fan of forecast lines that spread out from one point" width="96">
 </picture>
 
+<!-- Marketplace badge: change it to [![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ha-ensemble-plume&category=integration) once hacs/default pull request 16339 is merged. -->
+[![Marketplace: pending approval](https://img.shields.io/badge/Marketplace-pending%20approval-orange)](https://github.com/hacs/default/pull/16339)
+[![Latest release](https://img.shields.io/github/v/release/the-cyberspace/ha-ensemble-plume?label=release)](https://github.com/the-cyberspace/ha-ensemble-plume/releases/latest)
+[![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fha-ensemble-plume%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/ha-ensemble-plume/blob/main/hacs.json)
+[![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/ha-ensemble-plume/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/ha-ensemble-plume/actions/workflows/validate.yml)
+[![Licence](https://img.shields.io/github/license/the-cyberspace/ha-ensemble-plume?label=licence)](https://github.com/the-cyberspace/ha-ensemble-plume/blob/main/LICENSE)
+[![Live demo on GitHub Pages](https://img.shields.io/badge/live%20demo-GitHub%20Pages-2ea44f?logo=github)](https://the-cyberspace.github.io/ha-ensemble-plume/)
+
+[![GitHub stars](https://img.shields.io/github/stars/the-cyberspace/ha-ensemble-plume?style=flat&label=stars)](https://github.com/the-cyberspace/ha-ensemble-plume/stargazers)
+[![Downloads of all releases](https://img.shields.io/github/downloads/the-cyberspace/ha-ensemble-plume/total?label=downloads)](https://github.com/the-cyberspace/ha-ensemble-plume/releases)
+[![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/ha-ensemble-plume?label=last%20commit)](https://github.com/the-cyberspace/ha-ensemble-plume/commits/main)
+[![Open issues](https://img.shields.io/github/issues/the-cyberspace/ha-ensemble-plume?label=open%20issues)](https://github.com/the-cyberspace/ha-ensemble-plume/issues)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/temperature-and-gusts-dark.png">
+  <img alt="Ensemble plume card for a public demo location (Utrecht city centre): temperature and wind gusts as a median line with the 50 % and 90 % bands for 10 days, with a day strip" src="docs/images/temperature-and-gusts-light.png">
+</picture>
+
+> **Try it live in your browser (no install required):** the [live demo](https://the-cyberspace.github.io/ha-ensemble-plume/)
+> runs the real card with synthetic sample data (not a forecast), in light and dark mode, with a simple card editor.
+
 A Home Assistant integration that turns the **ECMWF IFS ensemble (51 members, 15 days)** into a weather plume:
 
 - **Fan charts** for temperature, precipitation and wind gusts: the median plus the band in which 50 % and 90 % of
@@ -64,17 +85,12 @@ actions:
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/temperature-and-gusts-dark.png">
-  <img alt="Ensemble plume card for a public demo location (Utrecht city centre): temperature and wind gusts as a median line with the 50 % and 90 % bands for 10 days, with a day strip" src="docs/images/temperature-and-gusts-light.png">
-</picture>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/days-table-dark.png">
   <img alt="Table view for 15 days: daily maximum and minimum, precipitation, the chances of rain, frost, snow, storm, thunder and slippery roads, and sunshine hours" src="docs/images/days-table-light.png">
 </picture>
 
-The images show a real forecast for a public location (Utrecht city centre, 52.1° N 5.1° E) from 13 December
-2026. Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
+The card images on this page show a real forecast for a public location (Utrecht city centre, 52.1° N 5.1° E) from
+13 December 2026. Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
 
 > **Free API = non-commercial use only.** Open-Meteo's free API may be used for non-commercial purposes such as
 > personal home automation ([terms](https://open-meteo.com/en/terms)). For commercial use, get an Open-Meteo API
