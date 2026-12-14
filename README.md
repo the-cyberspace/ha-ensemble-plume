@@ -51,9 +51,11 @@ requests.
 
 ### Home Assistant Marketplace
 
-1. Open **Settings → Marketplace**, search for **Ensemble plume** and install it. Until the integration is listed in
-   the Marketplace catalog, add `https://github.com/the-cyberspace/ha-ensemble-plume` as a custom repository of
-   type **Integration**.
+1. Open **Settings → Marketplace**, search for **Ensemble plume** and install it.
+   Until it is listed in the Marketplace catalog, add it from its link: select **Add from link** (top
+   right), paste `https://github.com/the-cyberspace/ha-ensemble-plume` and select **Add**. The type is detected automatically. Adding from a
+   link asks you to connect a GitHub account to the Marketplace first (you enter a one-time code on GitHub).
+   The first time you open the Marketplace, it asks you to confirm that you understand the risks of community content.
 2. Restart Home Assistant.
 
 ### Manual
