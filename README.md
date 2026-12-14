@@ -297,6 +297,12 @@ kaart wordt automatisch geladen. Installeer via **Instellingen → Marketplace**
 en de kaart zijn volledig in het Nederlands beschikbaar. De gratis API van Open-Meteo is alleen voor niet-commercieel
 gebruik.
 
+## Support this project
+
+⭐ If this project is useful to you, please give it a star on GitHub. It helps other Home Assistant users find it,
+and it keeps me motivated to keep improving it. Bug reports, ideas and pull requests are just as
+welcome: open an issue or a discussion.
+
 ## Data and licences
 
 - Weather data: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
