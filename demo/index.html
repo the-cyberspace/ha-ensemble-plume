@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensemble plume card – live demo with sample data</title>
+<meta name="description" content="Interactive demo of the Ensemble plume card for Home Assistant, with synthetic sample data.">
+<link rel="icon" href="icon-light.png">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="dk-head">
+  <img class="dk-logo" src="icon-light.png" alt="" width="48" height="48">
+  <div>
+    <h1>Ensemble plume <span class="dk-ver" id="version"></span></h1>
+    <p>Live demo of the bundled Home Assistant card, running in your browser. <span class="dk-sample">Sample data</span></p>
+  </div>
+  <nav class="dk-tools">
+    <label><input type="checkbox" id="dark"> Dark</label>
+    <label>Language <select id="lang"><option value="en">English</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
+    <a href="https://github.com/the-cyberspace/ha-ensemble-plume">GitHub</a>
+  </nav>
+</header>
+<p class="dk-note">
+  <strong>Sample data, not a weather forecast:</strong> the 51 ensemble members in this demo are synthetic (seeded random
+  numbers, generated on <span id="built"></span> when this site was built) for a public example location, Utrecht city centre.
+  They go through the same statistics code as the integration, so the charts, the day strip and the table look and behave
+  as they do in Home Assistant. The demo makes no requests to Open-Meteo or any other service. With the integration, the
+  data comes from the Open-Meteo Ensemble API (ECMWF IFS ensemble); the credit line under each card is part of the card.
+</p>
+<main class="dk-main">
+  <section class="dk-cards" id="cards"></section>
+  <aside class="dk-editor">
+    <h2>Card editor</h2>
+    <label class="dk-pick">Edit card <select id="pick"></select></label>
+    <div id="form"></div>
+    <h3>YAML</h3>
+    <pre id="yaml"></pre>
+    <p class="dk-small">A simple editor generated from the card's own form schema. In Home Assistant you get the full visual editor.</p>
+  </aside>
+</main>
+<footer class="dk-foot">Not affiliated with Home Assistant, ECMWF or Open-Meteo. <a href="https://github.com/the-cyberspace/ha-ensemble-plume/blob/main/THIRD_PARTY_NOTICES.md">Licences</a></footer>
+<script src="mdi.js"></script>
+<script src="data.js"></script>
+<script src="demo-kit.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

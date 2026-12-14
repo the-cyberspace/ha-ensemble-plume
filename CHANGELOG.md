@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Live demo of the card on GitHub Pages (`demo/`, `scripts/build_demo.py`, workflow `Live demo`): the real card with
+  synthetic sample data that goes through the same statistics code as the integration, light and dark mode and a
+  simple editor. The demo makes no requests to Open-Meteo. No changes to the integration or the card.
+- README: status and statistics badges, the main screenshot and a link to the live demo at the top.
+
 ## 0.1.3 (2026-12-13)
 
 - New icon in a light and a dark variant (`brand/icon.png`, `icon@2x.png`, `dark_icon.png`, `dark_icon@2x.png`),

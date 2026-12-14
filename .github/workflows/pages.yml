@@ -1,0 +1,54 @@
+name: Live demo
+
+# Builds the live demo of the card (demo/ + the bundled card + sample data from calc.py) and publishes it on
+# GitHub Pages. Runs when the integration, the demo or this workflow changes on main, weekly (the sample data
+# starts on the build date), and by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "demo/**"
+      - "custom_components/ensemble_plume/**"
+      - "scripts/build_demo.py"
+      - ".github/workflows/pages.yml"
+  schedule:
+    - cron: "30 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Material Design Icons (only the icons the demo uses are published)
+        run: |
+          npm pack @mdi/js@7.4.47 --silent --pack-destination "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP"/mdi-js-7.4.47.tgz -C "$RUNNER_TEMP"
+      - name: Build the demo site
+        run: python3 scripts/build_demo.py --mdi "$RUNNER_TEMP/package/mdi.js" --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

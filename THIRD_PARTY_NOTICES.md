@@ -34,6 +34,15 @@ Open-Meteo server; both can be set in the integration options.
 Open-Meteo, ECMWF or the Home Assistant project. Their names are used only to credit the data and to describe
 compatibility.
 
+## Live demo
+
+The live demo on GitHub Pages (built from `demo/` by `scripts/build_demo.py`) shows the card with **synthetic sample
+data** (seeded random numbers, not a forecast and not data from Open-Meteo or ECMWF). It makes no requests to
+Open-Meteo or any other service. The demo site includes the paths of the few
+[Material Design Icons](https://pictogrammers.com/library/mdi/) it uses (by Pictogrammers, Pictogrammers Free
+License; the icons are under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)), taken from the
+`@mdi/js` package when the site is built. They are not part of this repository or of the integration.
+
 ## Code
 
 The clear-sky approximation uses the standard FAO-56 formulas for extraterrestrial radiation (Allen et al., 1998,
