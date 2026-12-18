@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-18)
+
+- Documentation only (the integration itself only gets the new version number): the README follows the same layout
+  as the other projects of the-cyberspace (two rows of badges, one example dashboard, a short "See it in action"
+  gallery). This release makes the new README visible in the Marketplace.
+
 ## 0.2.1 (2026-12-14)
 
 - The service device now shows the integration version as its software version (*Firmware* / *Software* on the
