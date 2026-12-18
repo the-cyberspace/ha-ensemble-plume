@@ -23,6 +23,21 @@
   <img alt="The Ensemble plume card for a public demo location (Utrecht city centre): temperature and wind gusts as a median line with the 50 % and 90 % bands for 10 days, with a day strip" src="docs/images/temperature-and-gusts-light.png">
 </picture>
 
+*Example dashboard: the Ensemble plume card for a public demo location (Utrecht city centre), temperature and
+wind gusts as a median line with the 50 % and 90 % bands for 10 days. Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.*
+
+**See it in action.** Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations
+only. Setup: a name and the location on a map, with the option to round the coordinates.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-location-dark.png">
+  <img alt="Setup dialog: a name, the location on a map and the option to round the coordinates" src="docs/images/setup-location-light.png" width="230">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
+  <img alt="The Ensemble plume integration page in Home Assistant with its icon and one entry for the demo location Utrecht" src="docs/images/integration-page-light.png" width="560">
+</picture>
+
 > **Try it live in your browser (no install required):** the [live demo](https://the-cyberspace.github.io/ensemble-plume-card/)
 > of the [Ensemble plume card](https://github.com/the-cyberspace/ensemble-plume-card) runs the real card with synthetic
 > sample data (not a forecast), in light and dark mode, with a simple card editor.
@@ -113,24 +128,6 @@ The card images on this page show a real forecast for a public location (Utrecht
 > **Free API = non-commercial use only.** Open-Meteo's free API may be used for non-commercial purposes such as
 > personal home automation ([terms](https://open-meteo.com/en/terms)). For commercial use, get an Open-Meteo API
 > subscription and enter the key in the options, or run your own Open-Meteo server.
-
-## How it looks in Home Assistant
-
-Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations only.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
-  <img alt="The Ensemble plume integration page in Home Assistant with its icon and one entry for the demo location Utrecht" src="docs/images/integration-page-light.png" width="720">
-</picture>
-
-*The integration page, with the integration's own icon.*
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-location-dark.png">
-  <img alt="Setup dialog: a name, the location on a map and the option to round the coordinates" src="docs/images/setup-location-light.png" width="480">
-</picture>
-
-*The setup dialog.*
 
 ## Setup
 
