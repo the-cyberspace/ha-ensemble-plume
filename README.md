@@ -209,6 +209,9 @@ actions:
 
 **Settings → Devices & services → Add integration → Ensemble plume.**
 
+No API key and no account are needed: the free Open-Meteo API is for non-commercial use. Only with a paid
+Open-Meteo subscription (commercial use) do you enter its API key in the options.
+
 | Field | Meaning |
 |---|---|
 | Name | Name of the service device. Entity IDs start with it, for example `sensor.ensemble_plume_chance_of_frost_tomorrow` with the default name. |
@@ -299,7 +302,6 @@ languages.
    [translation guide](https://contributors.home-assistant.io/core/integrations/translations/)).
 3. Run `pytest tests/test_translations.py`: it fails on missing or extra keys and on changed placeholders. Then open a
    pull request.
-
 
 ### Nederlands
 
