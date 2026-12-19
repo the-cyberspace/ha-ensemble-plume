@@ -129,32 +129,7 @@ The card images on this page show a real forecast for a public location (Utrecht
 > personal home automation ([terms](https://open-meteo.com/en/terms)). For commercial use, get an Open-Meteo API
 > subscription and enter the key in the options, or run your own Open-Meteo server.
 
-## Setup
-
-**Settings → Devices & services → Add integration → Ensemble plume.**
-
-| Field | Meaning |
-|---|---|
-| Name | Name of the service device. Entity IDs start with it, for example `sensor.ensemble_plume_chance_of_frost_tomorrow` with the default name. |
-| Location | The forecast point. The default is the location of your Home Assistant; it does not have to be your home. |
-| Round coordinates to 0.1° | On by default. The model grid is 25 km, so rounding to about 10 km loses nothing and sends a less precise location. |
-
-The setup makes one small test request. Each location can be added once. To move a location later, use
-**Reconfigure** on the integration entry.
-
-### Options
-
-| Option | Default | Meaning |
-|---|---|---|
-| Forecast days | 15 | 1–15 days. Fewer days means a smaller download. |
-| Dunkelflaute forecast | off | Adds wind at 100 m and solar irradiance to the request and creates the Dunkelflaute entities. |
-| Dunkelflaute threshold | 50 % | Share of members from which a day counts as Dunkelflaute for the binary sensor and the advice. |
-| Electricity price entity | – | Optional. The Dunkelflaute binary sensor is then only on while this price is at or above the price threshold. |
-| Price threshold | – | In the unit of the price entity. |
-| API key | – | Only for commercial use with an Open-Meteo subscription. The customer server is used then. |
-| Server URL | – | For a self-hosted Open-Meteo server, for example `http://192.0.2.10:8080`. Empty: the public server. |
-
-## Entities
+## What you get
 
 All entities belong to one service device per location.
 
@@ -188,7 +163,7 @@ mix or prices in your country.
 The dashboard card has its own repository: **[the-cyberspace/ensemble-plume-card](https://github.com/the-cyberspace/ensemble-plume-card)**,
 with the installation steps, all options and a [live demo](https://the-cyberspace.github.io/ensemble-plume-card/).
 It reads the **Plume updated** sensor of this integration (its attributes `days` and `series`, see
-[Entities](#entities)).
+[Entities](#what-you-get)).
 
 [![Open your Home Assistant instance and open the Ensemble plume card in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ensemble-plume-card&category=plugin)
 
@@ -230,7 +205,32 @@ actions:
       entity_id: switch.battery_grid_charging
 ```
 
-## Data updates and data use
+## Setup
+
+**Settings → Devices & services → Add integration → Ensemble plume.**
+
+| Field | Meaning |
+|---|---|
+| Name | Name of the service device. Entity IDs start with it, for example `sensor.ensemble_plume_chance_of_frost_tomorrow` with the default name. |
+| Location | The forecast point. The default is the location of your Home Assistant; it does not have to be your home. |
+| Round coordinates to 0.1° | On by default. The model grid is 25 km, so rounding to about 10 km loses nothing and sends a less precise location. |
+
+The setup makes one small test request. Each location can be added once. To move a location later, use
+**Reconfigure** on the integration entry.
+
+### Options
+
+| Option | Default | Meaning |
+|---|---|---|
+| Forecast days | 15 | 1–15 days. Fewer days means a smaller download. |
+| Dunkelflaute forecast | off | Adds wind at 100 m and solar irradiance to the request and creates the Dunkelflaute entities. |
+| Dunkelflaute threshold | 50 % | Share of members from which a day counts as Dunkelflaute for the binary sensor and the advice. |
+| Electricity price entity | – | Optional. The Dunkelflaute binary sensor is then only on while this price is at or above the price threshold. |
+| Price threshold | – | In the unit of the price entity. |
+| API key | – | Only for commercial use with an Open-Meteo subscription. The customer server is used then. |
+| Server URL | – | For a self-hosted Open-Meteo server, for example `http://192.0.2.10:8080`. Empty: the public server. |
+
+## Privacy and data use
 
 - One request every 3 hours (ECMWF runs every 6 hours). With the default 8 variables and 15 days, one answer is
   about 70 kB compressed (about 105 kB with the Dunkelflaute option): 0.6–0.9 MB per day per location. Open-Meteo
@@ -241,6 +241,20 @@ actions:
 - The large tables are kept out of the recorder (`_unrecorded_attributes`).
 - When Open-Meteo answers HTTP 429 ("too many requests"), a repair issue appears and the integration tries again at
   the next interval.
+
+## Data sources and attribution
+
+- Weather data: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+  based on the [ECMWF](https://www.ecmwf.int/en/forecasts/datasets/open-data) IFS ensemble (open data,
+  CC BY 4.0). The integration derives statistics (percentiles, chances) from the members; see
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- This service is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF).
+  ECMWF does not accept any liability whatsoever for any error or omission in the data, their availability, or for
+  any loss or damage arising from their use.
+- Code: [MIT](LICENSE).
+
+This is an independent project. It is not made, endorsed or supported by Open-Meteo, ECMWF or the Home Assistant
+project.
 
 ## Known limitations
 
@@ -286,7 +300,8 @@ languages.
 3. Run `pytest tests/test_translations.py`: it fails on missing or extra keys and on changed placeholders. Then open a
    pull request.
 
-## Nederlands
+
+### Nederlands
 
 Ensemble plume (Ensemblepluim) zet het ECMWF-ensemble (51 leden, 15 dagen) van Open-Meteo om in een weerpluim:
 dagkansen op regen, vorst, sneeuw, stormstoten, onweer en gladheid, een "zeker tot"-datum en een optionele
@@ -304,16 +319,6 @@ gebruik.
 and it keeps me motivated to keep improving it. Bug reports, ideas and pull requests are just as
 welcome: open an issue or a discussion.
 
-## Data and licences
+## Licence
 
-- Weather data: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-  based on the [ECMWF](https://www.ecmwf.int/en/forecasts/datasets/open-data) IFS ensemble (open data,
-  CC BY 4.0). The integration derives statistics (percentiles, chances) from the members; see
-  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- This service is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF).
-  ECMWF does not accept any liability whatsoever for any error or omission in the data, their availability, or for
-  any loss or damage arising from their use.
-- Code: [MIT](LICENSE).
-
-This is an independent project. It is not made, endorsed or supported by Open-Meteo, ECMWF or the Home Assistant
-project.
+MIT, see [LICENSE](LICENSE). Data licences: see [Data sources and attribution](#data-sources-and-attribution).
