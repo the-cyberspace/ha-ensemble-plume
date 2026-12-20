@@ -4,6 +4,10 @@
 > [the-cyberspace/ensemble-plume-card](https://github.com/the-cyberspace/ensemble-plume-card). The card parts of this
 > audit (attribution under every view, no network requests) now apply to that repository and are checked there by
 > `scripts/build.py`.
+>
+> **Note (0.3.0, 20 December 2026):** the card is bundled with the integration again
+> (`custom_components/ensemble_plume/www/`). The card parts of this audit apply to this repository again and are
+> checked by `scripts/check_release.py` (data credits, no network requests) and `tests/test_translations.py`.
 
 Licences, terms of use, data usage, code/IP, privacy, Home Assistant guidelines and Marketplace requirements.
 Checked against version 0.1.0. All sources were consulted on **13 December 2026**. This is not legal advice, but a

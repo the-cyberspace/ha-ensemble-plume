@@ -1,8 +1,7 @@
 name: Live demo
 
-# The live demo of the card moved to https://the-cyberspace.github.io/ensemble-plume-card/ together with the card
-# (0.2.0). This workflow publishes a small page (pages/index.html, also used as 404 page) that forwards the old
-# address there.
+# The live demo of the card is published at https://the-cyberspace.github.io/ensemble-plume-card/ (since 0.2.0).
+# This workflow publishes a small page (pages/index.html, also used as 404 page) that forwards the old address there.
 on:
   push:
     branches: [main]

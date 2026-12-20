@@ -39,8 +39,7 @@ only. Setup: a name and the location on a map, with the option to round the coor
 </picture>
 
 > **Try it live in your browser (no install required):** the [live demo](https://the-cyberspace.github.io/ensemble-plume-card/)
-> of the [Ensemble plume card](https://github.com/the-cyberspace/ensemble-plume-card) runs the real card with synthetic
-> sample data (not a forecast), in light and dark mode, with a simple card editor.
+> runs the real card with synthetic sample data (not a forecast), in light and dark mode, with a simple card editor.
 
 A Home Assistant integration that turns the **ECMWF IFS ensemble (51 members, 15 days)** into a weather plume:
 
@@ -51,9 +50,8 @@ A Home Assistant integration that turns the **ECMWF IFS ensemble (51 members, 15
 - **"Confident until"**: the last day before the members spread more than 3 °C on the maximum temperature.
 - **Dunkelflaute option** (heuristic): the chance of a dark, windless day, when wind and solar power are low and
   electricity tends to be expensive. Optional link to your own electricity price entity.
-- **A dashboard card** with its own SVG charts, a day strip, a table and a visual editor:
-  the [Ensemble plume card](https://github.com/the-cyberspace/ensemble-plume-card), a separate Dashboard repository
-  in the Marketplace.
+- **A dashboard card** with its own SVG charts, a day strip, a table and a visual editor. It comes with the
+  integration: no separate download and no dashboard resource to add (see [The card](#the-card)).
 
 The data comes from the free [Open-Meteo Ensemble API](https://open-meteo.com/en/docs/ensemble-api). The
 integration fetches it every 3 hours; the card only draws what the integration provides and makes no network
@@ -79,17 +77,13 @@ requests.
 2. Copy `custom_components/ensemble_plume` into the `custom_components` folder of your Home Assistant configuration.
 3. Restart Home Assistant.
 
-### Dashboard card
+The dashboard card is part of the integration. After the restart and the setup of the first location, reload the
+browser once; the card then appears in **Add card** as **Ensemble plume**.
 
-The fan charts and the table are a separate dashboard card. Install the
-[Ensemble plume card](https://github.com/the-cyberspace/ensemble-plume-card) from the Marketplace (category
-**Dashboard**) or by hand, see [its installation steps](https://github.com/the-cyberspace/ensemble-plume-card#installation).
-
-[![Open your Home Assistant instance and open the Ensemble plume card in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ensemble-plume-card&category=plugin)
-
-**Updating from 0.1.x:** up to 0.1.3 the integration bundled the card and loaded it automatically. Since 0.2.0 it
-does not, and shows a repair message once as a reminder. Install the card as above; your dashboards keep working
-unchanged.
+**Updating from 0.2.x:** those versions asked you to install the card separately. Since 0.3.0 the integration brings
+the card again and the repair message about it disappears. You can remove the separate **Ensemble plume card** in the
+Marketplace; your dashboards keep working unchanged. While both are installed, the card that loads first is used and
+the other one is ignored.
 
 ## What you can do with it
 
@@ -98,8 +92,7 @@ unchanged.
   home battery the day before a likely Dunkelflaute.
 - **Plan outdoor work.** The day strip and the table show rain chance, gusts and sunshine for 15 days.
 
-Minimal example: the [card](https://github.com/the-cyberspace/ensemble-plume-card) and an automation that uses a
-sensor.
+Minimal example: the [card](#the-card) and an automation that uses a sensor.
 
 ```yaml
 type: custom:ensemble-plume-card
@@ -160,17 +153,46 @@ mix or prices in your country.
 
 ## The card
 
-The dashboard card has its own repository: **[the-cyberspace/ensemble-plume-card](https://github.com/the-cyberspace/ensemble-plume-card)**,
-with the installation steps, all options and a [live demo](https://the-cyberspace.github.io/ensemble-plume-card/).
-It reads the **Plume updated** sensor of this integration (its attributes `days` and `series`, see
-[Entities](#what-you-get)).
-
-[![Open your Home Assistant instance and open the Ensemble plume card in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ensemble-plume-card&category=plugin)
+The integration serves the card from its own path (`/ensemble_plume/ensemble-plume-card.js`) and adds it as a
+dashboard resource when a location is set up. With the last location removed, the resource goes too. The card
+appears in **Add card** as **Ensemble plume**. Pick the **Plume updated** sensor; the rest is optional.
 
 ```yaml
 type: custom:ensemble-plume-card
 entity: sensor.ensemble_plume_plume_updated
 view: temperature        # temperature, precipitation, gusts, days, dunkelflaute
+days: 10                 # 1-15
+show_tabs: true          # buttons to switch views
+show_strip: true         # weather icon, max/min and rain chance per day
+title: Plume             # empty string: no title
+language: nl             # en, nl, de, fr; default: your Home Assistant language
+```
+
+| Option | Default | Description |
+|---|---|---|
+| `entity` | the first plume sensor found | The **Plume updated** sensor of the integration (attributes `days` and `series`, see [What you get](#what-you-get)). |
+| `view` | `temperature` | `temperature`, `precipitation`, `gusts`, `days` or `dunkelflaute`. |
+| `days` | `10` | Number of days to show, 1–15 (the integration fetches up to 15). |
+| `show_tabs` | `true` | Buttons to switch between the views. The Dunkelflaute button only appears when that option of the integration is on. |
+| `show_strip` | `true` | Day strip under the charts. |
+| `title` | the card name in your language | Card title. Use `""` to hide the header row. |
+| `icon` | `mdi:chart-bell-curve` | Icon in the header. |
+| `language` | Home Assistant language | `en`, `nl`, `de` or `fr`. |
+
+The card uses only theme variables, so it follows your theme in light and dark mode, with one muted accent colour.
+Change the accent in your theme with `ensemble-plume-accent-color: "#2E7D32"`. The credit line under every view
+("Weather data by Open-Meteo.com", licence link) is required by the data licence; keep it visible, also in
+screenshots. The card makes no network requests of its own.
+
+**Dashboards in YAML mode:** Home Assistant only lets integrations add resources in the default (storage) mode. In
+YAML mode, add the resource yourself:
+
+```yaml
+lovelace:
+  resource_mode: yaml
+  resources:
+    - url: /ensemble_plume/ensemble-plume-card.js
+      type: module
 ```
 
 ## Examples
@@ -278,21 +300,23 @@ project.
 - **Repair "Open-Meteo rate limit reached"**: other software behind the same IP address also uses Open-Meteo, or
   many locations are configured. It disappears after the next successful update.
 - **The card says the entity is not found**: pick the **Plume updated** sensor (diagnostic) in the card editor.
+- **"Custom element doesn't exist: ensemble-plume-card"**: reload the browser (on the app: pull down or clear the
+  frontend cache). In YAML mode of the dashboards, add the resource yourself, see [The card](#the-card).
 
 ## Removal
 
 1. **Settings → Devices & services → Ensemble plume → ⋮ → Delete** for each location.
 2. Remove the integration in the Marketplace (or delete `custom_components/ensemble_plume`) and restart Home
    Assistant.
-3. Remove any cards of type `custom:ensemble-plume-card` from your dashboards, and the
-   [card](https://github.com/the-cyberspace/ensemble-plume-card) itself if you installed it.
+3. Remove any cards of type `custom:ensemble-plume-card` from your dashboards. The dashboard resource of the card is
+   removed with the last location; in YAML mode remove it from your configuration yourself.
 
 ## Languages
 
 The integration (setup, options, entity names, errors and repairs) is available in English, Dutch (Nederlands),
 German (Deutsch) and French (Français). Home Assistant picks the language of your user profile; other languages fall
-back to English. The [card](https://github.com/the-cyberspace/ensemble-plume-card#languages) has the same four
-languages.
+back to English. The card and its editor have the same four languages; set `language` on the card to choose one
+yourself.
 
 ### Contributing a translation
 
@@ -307,10 +331,9 @@ languages.
 
 Ensemble plume (Ensemblepluim) zet het ECMWF-ensemble (51 leden, 15 dagen) van Open-Meteo om in een weerpluim:
 dagkansen op regen, vorst, sneeuw, stormstoten, onweer en gladheid, een "zeker tot"-datum en een optionele
-duisterluwte-verwachting (Dunkelflaute: weinig wind en zon). De waaiergrafieken voor temperatuur, neerslag en
-windstoten staan op een aparte dashboardkaart, de
-[Ensemble plume card](https://github.com/the-cyberspace/ensemble-plume-card) (categorie Dashboard in de Marketplace).
-Installeer via **Instellingen → Marketplace** (of handmatig, zie
+duisterluwte-verwachting (Dunkelflaute: weinig wind en zon). De dashboardkaart met waaiergrafieken voor temperatuur,
+neerslag en windstoten hoort bij de integratie: die wordt automatisch als dashboardbron toegevoegd, je hoeft niets
+apart te installeren. Installeer via **Instellingen → Marketplace** (of handmatig, zie
 [Installation](#installation)) en voeg de integratie toe via **Instellingen → Apparaten & diensten**. De integratie
 en de kaart zijn volledig in het Nederlands beschikbaar. De gratis API van Open-Meteo is alleen voor niet-commercieel
 gebruik.

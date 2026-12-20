@@ -1,15 +1,16 @@
 # Third-party notices
 
 The MIT licence in [LICENSE](LICENSE) covers the code in this repository. The integration bundles **no third-party
-libraries** (it only uses Home Assistant itself). The dashboard card has its own repository and notices:
-[the-cyberspace/ensemble-plume-card](https://github.com/the-cyberspace/ensemble-plume-card/blob/main/THIRD_PARTY_NOTICES.md). At runtime the integration downloads
-weather data from the service below. That data is not part of this repository and keeps its own licence.
+libraries** (it only uses Home Assistant itself). The dashboard card that comes with it
+(`custom_components/ensemble_plume/www/ensemble-plume-card.js`) bundles no third-party code either and makes no
+network requests: it only draws what the integration has computed. At runtime the integration downloads weather data
+from the service below. That data is not part of this repository and keeps its own licence.
 
 ## Data
 
 | Data | Provider | Licence | Credit |
 |---|---|---|---|
-| ECMWF IFS 0.25° ensemble (control run + 50 members), hourly, via the Ensemble API | [Open-Meteo](https://open-meteo.com/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([Open-Meteo licence](https://open-meteo.com/en/licence)) | "Weather data by Open-Meteo.com", linked to <https://open-meteo.com/>, in the `attribution` attribute of every entity and below the [card](https://github.com/the-cyberspace/ensemble-plume-card) |
+| ECMWF IFS 0.25° ensemble (control run + 50 members), hourly, via the Ensemble API | [Open-Meteo](https://open-meteo.com/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([Open-Meteo licence](https://open-meteo.com/en/licence)) | "Weather data by Open-Meteo.com", linked to <https://open-meteo.com/>, in the `attribution` attribute of every entity and below every view of the card |
 | Source model: ECMWF IFS ensemble forecasts (open data, `stream=enfo`) | [European Centre for Medium-Range Weather Forecasts (ECMWF)](https://www.ecmwf.int/en/forecasts/datasets/open-data) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the ECMWF terms of use | "based on data and products of ECMWF", linked to the ECMWF open data page, in the attribution text and the card credit |
 
 **ECMWF statement** (as asked by the [ECMWF licence page](https://apps.ecmwf.int/datasets/licences/general/)):
@@ -37,8 +38,9 @@ compatibility.
 
 ## Live demo
 
-The live demo of the card moved with the card (0.2.0) to <https://the-cyberspace.github.io/ensemble-plume-card/>.
-Its notices are in the card repository. The old demo address of this repository only forwards there.
+The live demo of the card is published from the card's former repository at
+<https://the-cyberspace.github.io/ensemble-plume-card/>. It runs the same card with synthetic sample data (not a
+forecast) and makes no requests to Open-Meteo. The old demo address of this repository only forwards there.
 
 ## Code
 
