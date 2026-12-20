@@ -178,10 +178,6 @@
     "rate_limited": {
       "title": "Limiet van Open-Meteo bereikt",
       "description": "Open-Meteo antwoordde met HTTP 429. De gratis API staat tot 10.000 aanroepen per dag per IP-adres toe, en andere software achter hetzelfde IP-adres telt mee. De integratie probeert het elke 3 uur opnieuw; deze melding verdwijnt na de volgende geslaagde update."
-    },
-    "card_moved": {
-      "title": "Installeer de Ensemble plume-kaart apart",
-      "description": "De dashboardkaart hoort niet meer bij de integratie. Ze staat nu in een eigen repository: {card_url}\n\nGebruik je kaarten van het type `custom:ensemble-plume-card`? Installeer dan de **Ensemble plume card** via de Marketplace (categorie Dashboard) of handmatig en herlaad de browser. Je dashboards blijven zonder aanpassingen werken. Gebruik je de kaart niet, dan kun je deze melding negeren."
     }
   }
 }

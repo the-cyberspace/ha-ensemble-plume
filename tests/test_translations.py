@@ -1,7 +1,7 @@
 """Every language has the same keys and placeholders as English.
 
-Covers the integration translations (strings.json and translations/*.json).
-The card has its own repository and its own check since 0.2.0.
+Covers the integration translations (strings.json and translations/*.json)
+and the I18N object of the bundled card.
 """
 
 import json
@@ -16,6 +16,7 @@ COMPONENT = (
     / "ensemble_plume"
 )
 TRANSLATIONS = COMPONENT / "translations"
+CARD = COMPONENT / "www" / "ensemble-plume-card.js"
 LANGUAGES = ["en", "nl", "de", "fr"]
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
@@ -33,6 +34,16 @@ def _flatten(data: dict, prefix: str = "") -> dict[str, str]:
 
 def _load(lang: str) -> dict[str, str]:
     return _flatten(json.loads((TRANSLATIONS / f"{lang}.json").read_text("utf-8")))
+
+
+def _card_strings() -> dict[str, dict[str, str]]:
+    code = CARD.read_text("utf-8")
+    block = code[code.index("const I18N = {") : code.index("const lang = (")]
+    result: dict[str, dict[str, str]] = {}
+    for match in re.finditer(r"^ {4}(\w+): \{\n(.*?)^ {4}\},", block, re.M | re.S):
+        pairs = re.findall(r'(\w+): "((?:[^"\\]|\\.)*)"', match.group(2))
+        result[match.group(1)] = dict(pairs)
+    return result
 
 
 def test_translation_files_present() -> None:
@@ -54,3 +65,27 @@ def test_integration_keys_and_placeholders(lang: str) -> None:
         assert set(PLACEHOLDER.findall(other[key])) == set(PLACEHOLDER.findall(text)), (
             f"placeholders differ: {key}"
         )
+
+
+def test_card_languages() -> None:
+    """The card has the same keys and placeholders in every language."""
+    card = _card_strings()
+    assert sorted(card) == sorted(LANGUAGES)
+    en = card["en"]
+    assert len(en) > 40
+    for lang in LANGUAGES[1:]:
+        other = card[lang]
+        assert sorted(set(en) - set(other)) == [], f"{lang}: missing keys"
+        assert sorted(set(other) - set(en)) == [], f"{lang}: extra keys"
+        for key, text in en.items():
+            assert other[key].strip(), f"{lang}: empty string {key}"
+            assert set(PLACEHOLDER.findall(other[key])) == set(
+                PLACEHOLDER.findall(text)
+            ), f"{lang}: placeholders differ in {key}"
+
+
+def test_card_language_picker() -> None:
+    """The editor offers every supported language."""
+    code = CARD.read_text("utf-8")
+    for lang in LANGUAGES:
+        assert f'{{ value: "{lang}", label:' in code

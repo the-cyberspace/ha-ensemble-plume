@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+**The dashboard card is part of the integration again.** One install gives you the integration and the card.
+
+- The integration ships the card (`custom_components/ensemble_plume/www/ensemble-plume-card.js`), serves it from its
+  own path `/ensemble_plume/ensemble-plume-card.js` and adds it as a dashboard resource when an entry is set up. The
+  resource is found again by its path: reloads, more locations and updates never add a second one, an update only
+  changes the `?v=` query. It is removed with the last entry (unload, disable or delete). In YAML mode of the
+  dashboards, add the resource yourself (see the README).
+- The card is the latest version of the separate card (0.3.1 plus the contrast fix of the table cells: the 20–49 %
+  and 50 %+ cells are mixed with the text colour for at least 4.5:1 contrast). It carries the version of the
+  integration.
+- If you installed the separate Ensemble plume card (0.2.x), you can remove it in the Marketplace. Until then
+  nothing breaks: the card only defines itself once (`customElements.get`), whichever copy loads first.
+- Removed: the repair "Install the Ensemble plume card separately" (an existing one is deleted at startup) and the
+  migration step that created it. Entries keep their version; data and options do not change.
+- `after_dependencies` on `http` and `lovelace`, so the card is served and registered after both are set up.
+- Tests for the static path, the resource (one per install, updated, removed with the last entry, YAML mode, no
+  dashboards) and the card translations. `scripts/check_release.py` checks the card version, credits and guard again.
+
 ## 0.2.2 (2026-12-18)
 
 - Documentation only (the integration itself only gets the new version number): the README follows the same layout
