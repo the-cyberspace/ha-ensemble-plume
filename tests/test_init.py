@@ -11,10 +11,8 @@ from pytest_homeassistant.common import async_fire_time_changed
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.ensemble_plume.const import (
-    CARD_REPOSITORY_URL,
     CONF_API_KEY,
     DOMAIN,
-    ISSUE_CARD_MOVED,
     ISSUE_RATE_LIMITED,
 )
 
@@ -107,31 +105,16 @@ async def test_midnight_moves_tomorrow(
     assert hass.states.get(TMAX).state == "12.5"
 
 
-async def test_new_entry_no_card_issue(
+async def test_entry_from_older_version(
     hass: HomeAssistant, api: AiohttpClientMocker
 ) -> None:
-    """A new entry (1.2) is set up without the card-moved repair issue."""
-    entry = await setup_entry(hass)
-    assert (entry.version, entry.minor_version) == (1, 2)
-    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_CARD_MOVED) is None
-
-
-async def test_migrate_from_bundled_card(
-    hass: HomeAssistant, api: AiohttpClientMocker
-) -> None:
-    """An entry from 0.1.x (1.1) is migrated to 1.2 and gets the repair issue once."""
+    """An entry from 0.1.x (1.1) loads without a migration step."""
     entry = entry_for(version=(1, 1))
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.LOADED
-    assert entry.minor_version == 2
-    issue = ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_CARD_MOVED)
-    assert issue is not None
-    assert issue.is_persistent and not issue.is_fixable
-    assert issue.severity is ir.IssueSeverity.WARNING
-    assert issue.learn_more_url == CARD_REPOSITORY_URL
-    assert issue.translation_placeholders == {"card_url": CARD_REPOSITORY_URL}
+    assert (entry.version, entry.minor_version) == (1, 1)
 
 
 async def test_migrate_from_newer_version(
@@ -143,7 +126,6 @@ async def test_migrate_from_newer_version(
     await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.MIGRATION_ERROR
-    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_CARD_MOVED) is None
 
 
 async def test_client_errors(

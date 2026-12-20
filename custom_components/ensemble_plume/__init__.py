@@ -9,43 +9,26 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
-from .const import (
-    CARD_REPOSITORY_URL,
-    CONF_API_KEY,
-    CONF_BASE_URL,
-    DOMAIN,
-    ISSUE_CARD_MOVED,
-)
+from .const import CONF_API_KEY, CONF_BASE_URL, DOMAIN
 from .coordinator import PlumeConfigEntry, PlumeCoordinator, client_for
+from .frontend import (
+    async_add_card_resource,
+    async_remove_card_resource,
+    async_serve_card,
+)
 
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
-async def async_migrate_entry(hass: HomeAssistant, entry: PlumeConfigEntry) -> bool:
-    """Migrate an entry made by an older version.
-
-    1.1 -> 1.2 (integration 0.2.0): the dashboard card is no longer bundled
-    and loaded by the integration. Tell existing users once, with a repair
-    issue, to install the card from its own repository. The data and options
-    do not change.
-    """
-    # Home Assistant itself refuses entries of a newer major version (downgrade).
-    if entry.minor_version < 2:
-        ir.async_create_issue(
-            hass,
-            DOMAIN,
-            ISSUE_CARD_MOVED,
-            is_fixable=False,
-            is_persistent=True,
-            learn_more_url=CARD_REPOSITORY_URL,
-            severity=ir.IssueSeverity.WARNING,
-            translation_key=ISSUE_CARD_MOVED,
-            translation_placeholders={"card_url": CARD_REPOSITORY_URL},
-        )
-        hass.config_entries.async_update_entry(entry, minor_version=2)
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Serve the dashboard card, once for all entries."""
+    # 0.2.x asked users to install the card separately; it is bundled again.
+    ir.async_delete_issue(hass, DOMAIN, "card_moved")
+    await async_serve_card(hass)
     return True
 
 
@@ -72,9 +55,30 @@ async def async_setup_entry(hass: HomeAssistant, entry: PlumeConfigEntry) -> boo
         async_track_time_change(hass, _new_day, hour=0, minute=0, second=5)
     )
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await async_add_card_resource(hass)
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: PlumeConfigEntry) -> bool:
-    """Unload a config entry."""
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    """Unload a config entry; the last one also takes the card resource away."""
+    if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        return False
+    others = [
+        other
+        for other in hass.config_entries.async_loaded_entries(DOMAIN)
+        if other.entry_id != entry.entry_id
+    ]
+    if not others:
+        await async_remove_card_resource(hass)
+    return True
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: PlumeConfigEntry) -> None:
+    """Remove the card resource with the last entry, also one that never loaded."""
+    others = [
+        other
+        for other in hass.config_entries.async_entries(DOMAIN)
+        if other.entry_id != entry.entry_id
+    ]
+    if not others:
+        await async_remove_card_resource(hass)
