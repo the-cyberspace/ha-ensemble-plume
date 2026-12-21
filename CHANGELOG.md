@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-21)
 
 **The dashboard card is part of the integration again.** One install gives you the integration and the card.
 
