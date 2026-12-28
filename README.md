@@ -5,8 +5,7 @@
   <img src="custom_components/ensemble_plume/brand/icon.png" alt="Ensemble plume icon: a fan of forecast lines that spread out from one point" width="96">
 </picture>
 
-<!-- Marketplace badge: change it to [![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ha-ensemble-plume&category=integration) once hacs/default pull request 16339 is merged. -->
-[![Marketplace: pending approval](https://img.shields.io/badge/Marketplace-pending%20approval-orange)](https://github.com/hacs/default/pull/16339)
+[![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=ha-ensemble-plume&category=integration)
 [![Latest release](https://img.shields.io/github/v/release/the-cyberspace/ha-ensemble-plume?label=release)](https://github.com/the-cyberspace/ha-ensemble-plume/releases/latest)
 [![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fha-ensemble-plume%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/ha-ensemble-plume/blob/main/hacs.json)
 [![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/ha-ensemble-plume/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/ha-ensemble-plume/actions/workflows/validate.yml)
