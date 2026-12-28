@@ -10,7 +10,7 @@
  * older separate install of the card) from defining the element twice.
  */
 (() => {
-  const EPC_VERSION = "0.3.0";
+  const EPC_VERSION = "0.3.1";
   const TAG = "ensemble-plume-card";
   if (customElements.get(TAG)) return;
 
@@ -110,6 +110,11 @@
     return s;
   };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // attribute values are untrusted (the card accepts any sensor): only numbers and web links reach the HTML
+  const isNum = (v) => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
+  const num = (v) => (isNum(v) ? Number(v) : "–");
+  const round = (v) => (isNum(v) ? Math.round(Number(v)) : "–");
+  const link = (url, fallback) => (/^https?:\/\//i.test(String(url)) ? String(url) : fallback);
 
   // WMO weather code -> mdi icon
   const ICON = (c) => {
@@ -288,7 +293,7 @@
       else if (view === "dunkelflaute") main = this._dunkelflaute(days, l, a);
       else main = this._fanChart(a.series[view], view, days, l);
       const strip = cfg.show_strip && view !== "days" ? this._strip(days.slice(0, 7), l) : "";
-      const credit = `<div class="tc-foot"><span><a href="${esc(a.attribution_url || "https://open-meteo.com/")}" target="_blank" rel="noopener">${esc(tr(l, "data_by"))}</a>
+      const credit = `<div class="tc-foot"><span><a href="${esc(link(a.attribution_url, "https://open-meteo.com/"))}" target="_blank" rel="noopener">${esc(tr(l, "data_by"))}</a>
         · <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data" target="_blank" rel="noopener">${esc(tr(l, "ecmwf"))}</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">${esc(tr(l, "licence"))}</a>
         · ${esc(tr(l, "derived"))}</span></div>`;
       return `${tabs}${main}${strip}${credit}`;
@@ -362,20 +367,20 @@
         <div class="sday">
           <div class="wd" title="${esc(this._fmtDay(d.date, { weekday: "long" }))}"><span class="long">${esc(this._fmtDay(d.date, { weekday: "long" }))}</span><span class="short" aria-hidden="true">${esc(this._fmtDay(d.date, { weekday: "short" }))}</span></div>
           <ha-icon icon="${ICON(d.weather_code)}"></ha-icon>
-          <div class="tt"><b>${Math.round(d.tmax)}°</b> <span>${Math.round(d.tmin)}°</span></div>
-          <div class="rc" title="${esc(tr(l, "rain_chance"))}">${d.rain_chance}%</div>
+          <div class="tt"><b>${round(d.tmax)}°</b> <span>${round(d.tmin)}°</span></div>
+          <div class="rc" title="${esc(tr(l, "rain_chance"))}">${num(d.rain_chance)}%</div>
         </div>`).join("")}</div>`;
     }
 
     _table(days, l, a) {
-      const c = (v) => `<td class="${v >= 50 ? "hi" : v >= 20 ? "mid" : ""}">${v}%</td>`;
+      const c = (v) => `<td class="${v >= 50 ? "hi" : v >= 20 ? "mid" : ""}">${num(v)}%</td>`;
       const rows = days.map((d) => `<tr>
         <th scope="row">${esc(this._fmtDay(d.date, { weekday: "long", day: "numeric", month: "short" }))}</th>
         <td><ha-icon icon="${ICON(d.weather_code)}"></ha-icon></td>
-        <td title="10–90 %: ${d.tmax_p10}–${d.tmax_p90}°">${d.tmax}°</td>
-        <td>${d.tmin}°</td>
-        <td>${d.precip} mm</td>${c(d.rain_chance)}${c(d.frost_chance)}${c(d.snow_chance)}${c(d.storm_chance)}${c(d.thunder_chance)}${c(d.slippery_chance)}
-        <td>${d.sun} ${esc(tr(l, "h"))}</td>
+        <td title="10–90 %: ${num(d.tmax_p10)}–${num(d.tmax_p90)}°">${num(d.tmax)}°</td>
+        <td>${num(d.tmin)}°</td>
+        <td>${num(d.precip)} mm</td>${c(d.rain_chance)}${c(d.frost_chance)}${c(d.snow_chance)}${c(d.storm_chance)}${c(d.thunder_chance)}${c(d.slippery_chance)}
+        <td>${num(d.sun)} ${esc(tr(l, "h"))}</td>
         ${a.dunkelflaute ? c(d.df_chance ?? 0) : ""}
       </tr>`).join("");
       const head = ["day", "", "max", "min", "rain", "rain_chance", "frost", "snow", "storm", "thunder", "slippery", "sun"]
@@ -392,7 +397,7 @@
       let g = "";
       for (const v of [0, 25, 50, 75, 100]) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="tc-grid"/><text x="${L - 4}" y="${y(v) + 4}" class="ylab">${v}%</text>`;
       days.forEach((d, i) => {
-        const v = d.df_chance ?? 0;
+        const v = isNum(d.df_chance) ? Number(d.df_chance) : 0;
         const x0 = L + i * bw + bw * 0.15;
         g += `<rect x="${x0}" y="${y(v)}" width="${bw * 0.7}" height="${y(0) - y(v)}" rx="2" style="fill:${COLORS.dunkelflaute}" opacity="${v >= thr ? 1 : 0.45}"><title>${esc(this._fmtDay(d.date, { weekday: "long" }))}: ${v}%</title></rect>`;
         g += `<text x="${L + i * bw + bw / 2}" y="${H - 8}" class="xlab">${esc(this._fmtDay(d.date, { day: "numeric", month: "short" }))}</text>`;

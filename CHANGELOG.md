@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 (2026-12-28)
+
+**Security fix for the dashboard card.** Updating is recommended if you use the card with a sensor from another source.
+
+- The card no longer puts attribute values of the sensor into the page as they are. Chances, temperatures,
+  precipitation and sunshine are converted to numbers first (day strip, table and Dunkelflaute view); a missing or
+  invalid value shows as "–". Before, markup in the attributes of a third-party sensor could run script in the
+  dashboard.
+- The source link only accepts `http(s)` addresses, otherwise it falls back to Open-Meteo.
+
 ## 0.3.0 (2026-12-21)
 
 **The dashboard card is part of the integration again.** One install gives you the integration and the card.
